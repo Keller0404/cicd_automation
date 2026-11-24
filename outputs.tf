@@ -79,64 +79,64 @@ output "chave_privada_arquivo" {
 # }
 
 ## SUBNETS DA SEGUNDA AZ ##
-output "subnet_publica_1c" {
-  description = "Subnet pública da us-east-1c"
+output "subnet_publica_1b" {
+  description = "Subnet pública da us-east-1b"
   value = {
-    id   = aws_subnet.publica_1c.id
-    cidr = aws_subnet.publica_1c.cidr_block
-    az   = aws_subnet.publica_1c.availability_zone
+    id   = aws_subnet.publica_1b.id
+    cidr = aws_subnet.publica_1b.cidr_block
+    az   = aws_subnet.publica_1b.availability_zone
   }
 }
 
-output "subnet_privada_1c" {
-  description = "Subnet privada da us-east-1c"
+output "subnet_privada_1b" {
+  description = "Subnet privada da us-east-1b"
   value = {
-    id   = aws_subnet.privada_1c.id
-    cidr = aws_subnet.privada_1c.cidr_block
-    az   = aws_subnet.privada_1c.availability_zone
+    id   = aws_subnet.privada_1b.id
+    cidr = aws_subnet.privada_1b.cidr_block
+    az   = aws_subnet.privada_1b.availability_zone
   }
 }
 
-## ASSOCIAÇÃO DA SUBNET PÚBLICA 1C ##
-output "assoc_publica_1c" {
-  description = "Associação da subnet pública 1c com a route table pública"
+## ASSOCIAÇÃO DA SUBNET PÚBLICA 1B ##
+output "assoc_publica_1b" {
+  description = "Associação da subnet pública 1b com a route table pública"
   value = {
-    association_id = aws_route_table_association.publica_1c.id
-    subnet_id      = aws_route_table_association.publica_1c.subnet_id
-    route_table_id = aws_route_table_association.publica_1c.route_table_id
+    association_id = aws_route_table_association.publica_1b.id
+    subnet_id      = aws_route_table_association.publica_1b.subnet_id
+    route_table_id = aws_route_table_association.publica_1b.route_table_id
   }
 }
 
-## ELASTIC IP E NAT GATEWAY 1C ##
-output "eip_nat_1c" {
-  description = "Elastic IP do NAT 1c (null se o NAT estiver desligado)"
+## ELASTIC IP E NAT GATEWAY 1B ##
+output "eip_nat_1b" {
+  description = "Elastic IP do NAT 1b (null se o NAT estiver desligado)"
   value = var.criar_nat_gateway ? {
-    allocation_id = one(aws_eip.nat_1c[*].id)
-    public_ip     = one(aws_eip.nat_1c[*].public_ip)
+    allocation_id = one(aws_eip.nat_1b[*].id)
+    public_ip     = one(aws_eip.nat_1b[*].public_ip)
   } : null
 }
 
-output "nat_gateway_1c" {
-  description = "NAT Gateway 1c (null se o NAT estiver desligado)"
+output "nat_gateway_1b" {
+  description = "NAT Gateway 1b (null se o NAT estiver desligado)"
   value = var.criar_nat_gateway ? {
-    id        = one(aws_nat_gateway.nat_1c[*].id)
-    public_ip = one(aws_nat_gateway.nat_1c[*].public_ip)
-    subnet_id = one(aws_nat_gateway.nat_1c[*].subnet_id)
+    id        = one(aws_nat_gateway.nat_1b[*].id)
+    public_ip = one(aws_nat_gateway.nat_1b[*].public_ip)
+    subnet_id = one(aws_nat_gateway.nat_1b[*].subnet_id)
   } : null
 }
 
-## ROUTE TABLE PRIVADA 1C E ASSOCIAÇÃO ##
-output "route_table_privada_1c_id" {
-  description = "ID da route table privada 1c"
-  value       = aws_route_table.privada_1c.id
+## ROUTE TABLE PRIVADA 1B E ASSOCIAÇÃO ##
+output "route_table_privada_1b_id" {
+  description = "ID da route table privada 1b"
+  value       = aws_route_table.privada_1b.id
 }
 
-output "assoc_privada_1c" {
-  description = "Associação da subnet privada 1c com a route table privada 1c"
+output "assoc_privada_1b" {
+  description = "Associação da subnet privada 1b com a route table privada 1b"
   value = {
-    association_id = aws_route_table_association.privada_1c.id
-    subnet_id      = aws_route_table_association.privada_1c.subnet_id
-    route_table_id = aws_route_table_association.privada_1c.route_table_id
+    association_id = aws_route_table_association.privada_1b.id
+    subnet_id      = aws_route_table_association.privada_1b.subnet_id
+    route_table_id = aws_route_table_association.privada_1b.route_table_id
   }
 }
 

@@ -146,87 +146,87 @@ resource "aws_route_table_association" "privada" {
 # }
 
 ## ============================================================
-## SEGUNDA AZ (us-east-1c)
+## SEGUNDA AZ (us-east-1b)
 ## ============================================================
 
 
-## CRIA A SUBNET PÚBLICA 1C ##
-resource "aws_subnet" "publica_1c" {
+## CRIA A SUBNET PÚBLICA 1B ##
+resource "aws_subnet" "publica_1b" {
   vpc_id                  = aws_vpc.vpc.id
-  cidr_block              = var.cidr_subnet_publica_1c
-  availability_zone       = var.zona_disponibilidade_1c
+  cidr_block              = var.cidr_subnet_publica_1b
+  availability_zone       = var.zona_disponibilidade_1b
   map_public_ip_on_launch = true
 
   tags = {
-    Name = "${local.prefixo}-public-subnet-${local.sufixo_az_1c}"
+    Name = "${local.prefixo}-public-subnet-${local.sufixo_az_1b}"
   }
 }
 
 
-## CRIA A SUBNET PRIVADA 1C ##
-resource "aws_subnet" "privada_1c" {
+## CRIA A SUBNET PRIVADA 1B ##
+resource "aws_subnet" "privada_1b" {
   vpc_id            = aws_vpc.vpc.id
-  cidr_block        = var.cidr_subnet_privada_1c
-  availability_zone = var.zona_disponibilidade_1c
+  cidr_block        = var.cidr_subnet_privada_1b
+  availability_zone = var.zona_disponibilidade_1b
 
   tags = {
-    Name = "${local.prefixo}-private-subnet-${local.sufixo_az_1c}"
+    Name = "${local.prefixo}-private-subnet-${local.sufixo_az_1b}"
   }
 }
 
-## ASSOCIA A TABELA PÚBLICA À SUBNET PÚBLICA 1C ##
-resource "aws_route_table_association" "publica_1c" {
-  subnet_id      = aws_subnet.publica_1c.id
+## ASSOCIA A TABELA PÚBLICA À SUBNET PÚBLICA 1B ##
+resource "aws_route_table_association" "publica_1b" {
+  subnet_id      = aws_subnet.publica_1b.id
   route_table_id = aws_route_table.publica.id
 }
 
-## CRIA O ELASTIC IP DO NAT GATEWAY 1C ##
-resource "aws_eip" "nat_1c" {
+## CRIA O ELASTIC IP DO NAT GATEWAY 1B ##
+resource "aws_eip" "nat_1b" {
   count  = var.criar_nat_gateway ? 1 : 0
   domain = "vpc"
 
   tags = {
-    Name = "${local.prefixo}-eip-nat-${local.sufixo_az_1c}"
+    Name = "${local.prefixo}-eip-nat-${local.sufixo_az_1b}"
   }
 
   depends_on = [aws_internet_gateway.igw]
 }
 
 
-## CRIA O NAT GATEWAY NA SUBNET PÚBLICA 1C ##
-resource "aws_nat_gateway" "nat_1c" {
+## CRIA O NAT GATEWAY NA SUBNET PÚBLICA 1B ##
+resource "aws_nat_gateway" "nat_1b" {
   count         = var.criar_nat_gateway ? 1 : 0
-  subnet_id     = aws_subnet.publica_1c.id
-  allocation_id = aws_eip.nat_1c[0].id
+  subnet_id     = aws_subnet.publica_1b.id
+  allocation_id = aws_eip.nat_1b[0].id
 
   tags = {
-    Name = "${local.prefixo}-nat-gw-${local.sufixo_az_1c}"
+    Name = "${local.prefixo}-nat-gw-${local.sufixo_az_1b}"
   }
 
-  # Garante que a subnet pública 1c já está roteada para o IGW
-  depends_on = [aws_route_table_association.publica_1c]
+  # Garante que a subnet pública 1b já está roteada para o IGW
+  depends_on = [aws_route_table_association.publica_1b]
 }
 
-## CRIA A TABELA DE ROTA PRIVADA 1C ##
-resource "aws_route_table" "privada_1c" {
+## CRIA A TABELA DE ROTA PRIVADA 1B ##
+resource "aws_route_table" "privada_1b" {
   vpc_id = aws_vpc.vpc.id
 
   tags = {
-    Name = "${local.prefixo}-private-rt-${local.sufixo_az_1c}"
+    Name = "${local.prefixo}-private-rt-${local.sufixo_az_1b}"
   }
 }
 
-## ADICIONA A ROTA PARA O NAT 1C (só se o NAT existir) ##
-resource "aws_route" "privada_nat_1c" {
+## ADICIONA A ROTA PARA O NAT 1B (só se o NAT existir) ##
+resource "aws_route" "privada_nat_1b" {
   count                  = var.criar_nat_gateway ? 1 : 0
-  route_table_id         = aws_route_table.privada_1c.id
+  route_table_id         = aws_route_table.privada_1b.id
   destination_cidr_block = local.internet
-  nat_gateway_id         = aws_nat_gateway.nat_1c[0].id
+  nat_gateway_id         = aws_nat_gateway.nat_1b[0].id
 }
 
-## ASSOCIA A TABELA PRIVADA 1C À SUBNET PRIVADA 1C ##
-resource "aws_route_table_association" "privada_1c" {
-  subnet_id      = aws_subnet.privada_1c.id
-  route_table_id = aws_route_table.privada_1c.id
+## ASSOCIA A TABELA PRIVADA 1B À SUBNET PRIVADA 1B ##
+resource "aws_route_table_association" "privada_1b" {
+  subnet_id      = aws_subnet.privada_1b.id
+  route_table_id = aws_route_table.privada_1b.id
 }
 

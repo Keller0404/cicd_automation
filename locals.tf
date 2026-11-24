@@ -38,5 +38,5 @@ locals {
 
 ## SUFIXO DA SEGUNDA AZ (ex.: "us-east-1c" -> "1c") ##
 locals {
-  sufixo_az_1c = regex("[0-9][a-z]$", var.zona_disponibilidade_1c)
+  sufixo_az_1b = regex("[0-9][a-z]$", var.zona_disponibilidade_1b)
 }

@@ -8,11 +8,11 @@
 ## ============================================================
 
 
-## CRIA A EC2 COM APACHE NA SUBNET PÚBLICA 1C ##
-resource "aws_instance" "web_1c" {
+## CRIA A EC2 COM APACHE NA SUBNET PÚBLICA 1B ##
+resource "aws_instance" "web_1b" {
   ami                         = data.aws_ami.linux.id
   instance_type               = var.tipo_instancia_web
-  subnet_id                   = aws_subnet.publica_1c.id
+  subnet_id                   = aws_subnet.publica_1b.id
   vpc_security_group_ids      = [aws_security_group.instancias.id]
   associate_public_ip_address = true
   key_name                    = aws_key_pair.chave.key_name
@@ -37,5 +37,5 @@ resource "aws_instance" "web_1c" {
   }
 
   # Garante que a subnet pública 1c já está roteada para o IGW
-  depends_on = [aws_route_table_association.publica_1c]
+  depends_on = [aws_route_table_association.publica_1b]
 }

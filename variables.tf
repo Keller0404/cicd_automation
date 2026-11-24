@@ -160,29 +160,29 @@ variable "dias_retencao_versoes_state" {
 }
 
 ## ZONA DE DISPONIBILIDADE DA SEGUNDA AZ ##
-variable "zona_disponibilidade_1c" {
+variable "zona_disponibilidade_1b" {
   description = "Zona de disponibilidade das subnets da segunda AZ"
   type        = string
-  default     = "us-east-1c"
+  default     = "us-east-1b"
 }
 
-## CIDR DA SUBNET PÚBLICA 1C ##
-variable "cidr_subnet_publica_1c" {
-  description = "Bloco CIDR da subnet pública na us-east-1c"
+## CIDR DA SUBNET PÚBLICA 1B ##
+variable "cidr_subnet_publica_1b" {
+  description = "Bloco CIDR da subnet pública na us-east-1b"
   type        = string
   default     = "10.10.4.0/24"
 }
 
-## CIDR DA SUBNET PRIVADA 1C ##
-variable "cidr_subnet_privada_1c" {
-  description = "Bloco CIDR da subnet privada na us-east-1c"
+## CIDR DA SUBNET PRIVADA 1B ##
+variable "cidr_subnet_privada_1b" {
+  description = "Bloco CIDR da subnet privada na us-east-1b"
   type        = string
   default     = "10.10.5.0/24"
 }
 
-## TIPO DA INSTÂNCIA WEB 1C ##
+## TIPO DA INSTÂNCIA WEB 1B ##
 variable "tipo_instancia_web" {
-  description = "Tipo da instância EC2 com Apache na us-east-1c"
+  description = "Tipo da instância EC2 com Apache na us-east-1b"
   type        = string
   default     = "t3.micro"
 }
