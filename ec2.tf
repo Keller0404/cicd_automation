@@ -33,7 +33,7 @@ resource "aws_instance" "web_1b" {
   user_data_replace_on_change = true
 
   tags = {
-    Name = "${local.prefixo}-ec2-apache-${local.sufixo_az_1c}"
+    Name = "${local.prefixo}-ec2-apache-${local.sufixo_az_1b}"
   }
 
   # Garante que a subnet pública 1c já está roteada para o IGW
