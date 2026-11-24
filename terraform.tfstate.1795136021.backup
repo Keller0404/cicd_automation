@@ -1,0 +1,1519 @@
+{
+  "version": 4,
+  "terraform_version": "1.17.1",
+  "serial": 73,
+  "lineage": "4f86bec2-01f4-1f4f-423c-1c504c426c7c",
+  "outputs": {
+    "ami_utilizada": {
+      "value": "al2023-ami-2023.12.20261119.0-kernel-6.1-x86_64",
+      "type": "string"
+    },
+    "bucket_state_nome": {
+      "value": "terraform-state-keller-clc16-644108293119-us-east-1-an",
+      "type": "string"
+    },
+    "chave_privada_arquivo": {
+      "value": "./clc16-dev-key.pem",
+      "type": "string"
+    },
+    "eip_nat_1c": {
+      "value": {
+        "allocation_id": "eipalloc-0ed3cedac2f2f6bbe",
+        "public_ip": "32.194.133.75"
+      },
+      "type": [
+        "object",
+        {
+          "allocation_id": "string",
+          "public_ip": "string"
+        }
+      ]
+    },
+    "instancias": {
+      "value": {
+        "web": {
+          "id": "i-08fc3446410bcae99",
+          "ip_privado": "10.10.2.186",
+          "ip_publico": "34.238.28.10",
+          "ssh": "ssh -i ./clc16-dev-key.pem ec2-user@34.238.28.10",
+          "url": "http://34.238.28.10"
+        }
+      },
+      "type": [
+        "object",
+        {
+          "web": [
+            "object",
+            {
+              "id": "string",
+              "ip_privado": "string",
+              "ip_publico": "string",
+              "ssh": "string",
+              "url": "string"
+            }
+          ]
+        }
+      ]
+    },
+    "internet_gateway_id": {
+      "value": "igw-0378af875418830a9",
+      "type": "string"
+    },
+    "nat_gateway_id": {
+      "value": "nat-095c99da322283f31",
+      "type": "string"
+    },
+    "nat_ip_publico": {
+      "value": "100.61.220.46",
+      "type": "string"
+    },
+    "route_table_privada_1c_id": {
+      "value": "rtb-0af619f0e1b27435e",
+      "type": "string"
+    },
+    "subnet_privada_id": {
+      "value": "subnet-05359ef503225fc1d",
+      "type": "string"
+    },
+    "subnet_publica_id": {
+      "value": "subnet-031ccdcd5c37a93b3",
+      "type": "string"
+    },
+    "vpc_id": {
+      "value": "vpc-0a4c4bef7bb42d84c",
+      "type": "string"
+    }
+  },
+  "resources": [
+    {
+      "mode": "data",
+      "type": "aws_ami",
+      "name": "linux",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "allow_unsafe_filter": null,
+            "architecture": "x86_64",
+            "arn": "arn:aws:ec2:us-east-1::image/ami-020469a52dee2f798",
+            "block_device_mappings": [
+              {
+                "device_name": "/dev/xvda",
+                "ebs": {
+                  "delete_on_termination": "true",
+                  "encrypted": "false",
+                  "iops": "3000",
+                  "snapshot_id": "snap-04960619f7a9979dc",
+                  "throughput": "125",
+                  "volume_initialization_rate": "0",
+                  "volume_size": "8",
+                  "volume_type": "gp3"
+                },
+                "no_device": "",
+                "virtual_name": ""
+              }
+            ],
+            "boot_mode": "uefi-preferred",
+            "creation_date": "2026-11-19T03:05:21.000Z",
+            "deprecation_time": "2027-02-17T03:07:00.000Z",
+            "description": "Amazon Linux 2023 AMI 2023.12.20261119.0 x86_64 HVM kernel-6.1",
+            "ena_support": true,
+            "executable_users": null,
+            "filter": [
+              {
+                "name": "name",
+                "values": [
+                  "al2023-ami-2023.*-x86_64"
+                ]
+              },
+              {
+                "name": "virtualization-type",
+                "values": [
+                  "hvm"
+                ]
+              }
+            ],
+            "hypervisor": "xen",
+            "id": "ami-020469a52dee2f798",
+            "image_id": "ami-020469a52dee2f798",
+            "image_location": "amazon/al2023-ami-2023.12.20261119.0-kernel-6.1-x86_64",
+            "image_owner_alias": "amazon",
+            "image_type": "machine",
+            "imds_support": "v2.0",
+            "include_deprecated": false,
+            "kernel_id": "",
+            "last_launched_time": "",
+            "most_recent": true,
+            "name": "al2023-ami-2023.12.20261119.0-kernel-6.1-x86_64",
+            "name_regex": null,
+            "owner_id": "137112412989",
+            "owners": [
+              "amazon"
+            ],
+            "platform": "",
+            "platform_details": "Linux/UNIX",
+            "product_codes": [],
+            "public": true,
+            "ramdisk_id": "",
+            "region": "us-east-1",
+            "root_device_name": "/dev/xvda",
+            "root_device_type": "ebs",
+            "root_snapshot_id": "snap-04960619f7a9979dc",
+            "sriov_net_support": "simple",
+            "state": "available",
+            "state_reason": {
+              "code": "UNSET",
+              "message": "UNSET"
+            },
+            "tags": {},
+            "timeouts": null,
+            "tpm_support": "",
+            "uefi_data": null,
+            "usage_operation": "RunInstances",
+            "virtualization_type": "hvm"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "mode": "data",
+      "type": "aws_caller_identity",
+      "name": "atual",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "account_id": "644108293119",
+            "arn": "arn:aws:sts::644108293119:assumed-role/voclabs/user5047390=Keller_Reis_de_Paiva",
+            "id": "644108293119",
+            "user_id": "AROAZL56YSP7ZDHZBHX6G:user5047390=Keller_Reis_de_Paiva"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "mode": "data",
+      "type": "aws_region",
+      "name": "atual",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "description": "US East (N. Virginia)",
+            "endpoint": "ec2.us-east-1.amazonaws.com",
+            "id": "us-east-1",
+            "name": "us-east-1",
+            "region": "us-east-1"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_eip",
+      "name": "nat",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 0,
+          "attributes": {
+            "address": null,
+            "allocation_id": "eipalloc-09a4afd2b1763c1fa",
+            "arn": "arn:aws:ec2:us-east-1:644108293119:elastic-ip/eipalloc-09a4afd2b1763c1fa",
+            "associate_with_private_ip": null,
+            "association_id": "eipassoc-0dafe56bd556c10fc",
+            "carrier_ip": "",
+            "customer_owned_ip": "",
+            "customer_owned_ipv4_pool": "",
+            "domain": "vpc",
+            "id": "eipalloc-09a4afd2b1763c1fa",
+            "instance": "",
+            "ipam_pool_id": "",
+            "network_border_group": "us-east-1",
+            "network_interface": "eni-076e10840fe024205",
+            "private_dns": "ip-10-10-2-44.ec2.internal",
+            "private_ip": "10.10.2.44",
+            "ptr_record": "",
+            "public_dns": "ec2-100-61-220-46.compute-1.amazonaws.com",
+            "public_ip": "100.61.220.46",
+            "public_ipv4_pool": "amazon",
+            "region": "us-east-1",
+            "tags": {
+              "Name": "clc16-dev-eip-nat-a"
+            },
+            "tags_all": {
+              "Ambiente": "dev",
+              "Gerenciado": "terraform",
+              "Name": "clc16-dev-eip-nat-a",
+              "Projeto": "CLC16"
+            },
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "644108293119",
+            "id": "eipalloc-09a4afd2b1763c1fa",
+            "region": "us-east-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiZGVsZXRlIjoxODAwMDAwMDAwMDAsInJlYWQiOjkwMDAwMDAwMDAwMCwidXBkYXRlIjozMDAwMDAwMDAwMDB9fQ==",
+          "dependencies": [
+            "aws_internet_gateway.igw",
+            "aws_vpc.vpc"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_eip",
+      "name": "nat_1c",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 0,
+          "attributes": {
+            "address": null,
+            "allocation_id": "eipalloc-0ed3cedac2f2f6bbe",
+            "arn": "arn:aws:ec2:us-east-1:644108293119:elastic-ip/eipalloc-0ed3cedac2f2f6bbe",
+            "associate_with_private_ip": null,
+            "association_id": "",
+            "carrier_ip": "",
+            "customer_owned_ip": "",
+            "customer_owned_ipv4_pool": "",
+            "domain": "vpc",
+            "id": "eipalloc-0ed3cedac2f2f6bbe",
+            "instance": "",
+            "ipam_pool_id": "",
+            "network_border_group": "us-east-1",
+            "network_interface": "",
+            "private_dns": "",
+            "private_ip": "",
+            "ptr_record": "",
+            "public_dns": "ec2-32-194-133-75.compute-1.amazonaws.com",
+            "public_ip": "32.194.133.75",
+            "public_ipv4_pool": "amazon",
+            "region": "us-east-1",
+            "tags": {
+              "Name": "clc16-dev-eip-nat-1c"
+            },
+            "tags_all": {
+              "Ambiente": "dev",
+              "Gerenciado": "terraform",
+              "Name": "clc16-dev-eip-nat-1c",
+              "Projeto": "CLC16"
+            },
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "644108293119",
+            "id": "eipalloc-0ed3cedac2f2f6bbe",
+            "region": "us-east-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiZGVsZXRlIjoxODAwMDAwMDAwMDAsInJlYWQiOjkwMDAwMDAwMDAwMCwidXBkYXRlIjozMDAwMDAwMDAwMDB9fQ==",
+          "dependencies": [
+            "aws_internet_gateway.igw",
+            "aws_vpc.vpc"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "this",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": "web",
+          "schema_version": 2,
+          "attributes": {
+            "ami": "ami-020469a52dee2f798",
+            "arn": "arn:aws:ec2:us-east-1:644108293119:instance/i-08fc3446410bcae99",
+            "associate_public_ip_address": true,
+            "availability_zone": "us-east-1a",
+            "capacity_reservation_specification": [
+              {
+                "capacity_reservation_preference": "open",
+                "capacity_reservation_target": []
+              }
+            ],
+            "cpu_options": [
+              {
+                "amd_sev_snp": "",
+                "core_count": 1,
+                "nested_virtualization": "",
+                "threads_per_core": 2
+              }
+            ],
+            "credit_specification": [
+              {
+                "cpu_credits": "unlimited"
+              }
+            ],
+            "disable_api_stop": false,
+            "disable_api_termination": false,
+            "ebs_block_device": [],
+            "ebs_optimized": false,
+            "enable_primary_ipv6": null,
+            "enclave_options": [
+              {
+                "enabled": false
+              }
+            ],
+            "ephemeral_block_device": [],
+            "force_destroy": false,
+            "get_password_data": false,
+            "hibernation": false,
+            "host_id": "",
+            "host_resource_group_arn": null,
+            "iam_instance_profile": "",
+            "id": "i-08fc3446410bcae99",
+            "instance_initiated_shutdown_behavior": "stop",
+            "instance_lifecycle": "",
+            "instance_market_options": [],
+            "instance_state": "running",
+            "instance_type": "t3.micro",
+            "ipv6_address_count": 0,
+            "ipv6_addresses": [],
+            "key_name": "clc16-dev-key",
+            "launch_template": [],
+            "maintenance_options": [
+              {
+                "auto_recovery": "default"
+              }
+            ],
+            "metadata_options": [
+              {
+                "http_endpoint": "enabled",
+                "http_protocol_ipv6": "disabled",
+                "http_put_response_hop_limit": 2,
+                "http_tokens": "required",
+                "instance_metadata_tags": "disabled"
+              }
+            ],
+            "monitoring": false,
+            "network_interface": [],
+            "outpost_arn": "",
+            "password_data": "",
+            "placement_group": "",
+            "placement_group_id": "",
+            "placement_partition_number": 0,
+            "primary_network_interface": [
+              {
+                "delete_on_termination": true,
+                "network_interface_id": "eni-017a856425a8a99e7"
+              }
+            ],
+            "primary_network_interface_id": "eni-017a856425a8a99e7",
+            "private_dns": "ip-10-10-2-186.ec2.internal",
+            "private_dns_name_options": [
+              {
+                "enable_resource_name_dns_a_record": false,
+                "enable_resource_name_dns_aaaa_record": false,
+                "hostname_type": "ip-name"
+              }
+            ],
+            "private_ip": "10.10.2.186",
+            "public_dns": "ec2-34-238-28-10.compute-1.amazonaws.com",
+            "public_ip": "34.238.28.10",
+            "region": "us-east-1",
+            "root_block_device": [
+              {
+                "delete_on_termination": true,
+                "device_name": "/dev/xvda",
+                "encrypted": true,
+                "iops": 3000,
+                "kms_key_id": "arn:aws:kms:us-east-1:644108293119:key/3aa75f89-0b33-4841-b959-c7abfad83b85",
+                "tags": {},
+                "tags_all": {
+                  "Ambiente": "dev",
+                  "Gerenciado": "terraform",
+                  "Projeto": "CLC16"
+                },
+                "throughput": 125,
+                "volume_id": "vol-08751589fe9263e2e",
+                "volume_size": 8,
+                "volume_type": "gp3"
+              }
+            ],
+            "secondary_network_interface": [],
+            "secondary_private_ips": [],
+            "security_groups": [],
+            "source_dest_check": true,
+            "spot_instance_request_id": "",
+            "subnet_id": "subnet-031ccdcd5c37a93b3",
+            "tags": {
+              "Name": "clc16-dev-web"
+            },
+            "tags_all": {
+              "Ambiente": "dev",
+              "Gerenciado": "terraform",
+              "Name": "clc16-dev-web",
+              "Projeto": "CLC16"
+            },
+            "tenancy": "default",
+            "timeouts": null,
+            "user_data": "#!/bin/bash\n# Executado UMA vez, no primeiro boot da instância.\n# As variáveis CLC16 e web são preenchidas pelo Terraform (templatefile).\n\ndnf install -y httpd\necho \"\u003ch1\u003eCLC16 - web - $(hostname -f)\u003c/h1\u003e\" \u003e /var/www/html/index.html\nsystemctl enable --now httpd\n",
+            "user_data_base64": null,
+            "user_data_replace_on_change": false,
+            "volume_tags": null,
+            "vpc_security_group_ids": [
+              "sg-0fe4e4600b69e2ff2"
+            ]
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "644108293119",
+            "id": "i-08fc3446410bcae99",
+            "region": "us-east-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMCwicmVhZCI6OTAwMDAwMDAwMDAwLCJ1cGRhdGUiOjYwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMiJ9",
+          "dependencies": [
+            "aws_eip.nat",
+            "aws_internet_gateway.igw",
+            "aws_key_pair.chave",
+            "aws_nat_gateway.nat",
+            "aws_route.privada_nat",
+            "aws_route_table.privada",
+            "aws_route_table.publica",
+            "aws_route_table_association.privada",
+            "aws_route_table_association.publica",
+            "aws_security_group.instancias",
+            "aws_subnet.privada",
+            "aws_subnet.publica",
+            "aws_vpc.vpc",
+            "data.aws_ami.linux",
+            "tls_private_key.chave"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_internet_gateway",
+      "name": "igw",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:us-east-1:644108293119:internet-gateway/igw-0378af875418830a9",
+            "id": "igw-0378af875418830a9",
+            "owner_id": "644108293119",
+            "region": "us-east-1",
+            "tags": {
+              "Name": "clc16-dev-igw"
+            },
+            "tags_all": {
+              "Ambiente": "dev",
+              "Gerenciado": "terraform",
+              "Name": "clc16-dev-igw",
+              "Projeto": "CLC16"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0a4c4bef7bb42d84c"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "644108293119",
+            "id": "igw-0378af875418830a9",
+            "region": "us-east-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_vpc.vpc"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_key_pair",
+      "name": "chave",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:us-east-1:644108293119:key-pair/clc16-dev-key",
+            "fingerprint": "a6:d9:77:72:c2:d2:4c:77:8c:eb:60:35:0e:62:7c:2b",
+            "id": "clc16-dev-key",
+            "key_name": "clc16-dev-key",
+            "key_name_prefix": "",
+            "key_pair_id": "key-034f095f6fe349e23",
+            "key_type": "rsa",
+            "public_key": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDOtN/L2fBjPQyhk/wrh3/FHQE0v6jvpBCLkna1VZ1t5hamU3TI+2Sl/rGSp/F15iQ8zp8N5J1ckVfdyDxW8v4YhwLL8SaHrJQOttGxo9rZWvWpty68C8F0VB3WoV5plo67ks6EdkRwWrvNmLtGdcur2nCo4RiD/RVLb7kxbTBEMck7WZm7b6N/kDNmzI9eZ2Vco/l4QxpUT3d6dkK1hFmVQuW85e9y0MCcvT9fEesXZhLQjhGJDoKDGBzoa9/gSWufMbT4zKBpmVd6swSE0PWqNNbWXYn/qMq4EoWNJlNk2i126r4yxNduVBe1yTRMcYoY0utzReo1kO5Q/9X9/AMvRjg/acCmA9g4B4VvpGpQ8qIl0ZQuOoXIakvjV0jrzPfSUar3DTto656jRfNFrs8x2O18Q2mn/M9wMak2fXZwvv+k/n6pmT7RdHJndRNgFh1gTxmh/VUL+kf/mPLN19Py/ebenLtWmHKT2GDvGPDvmz242LXLwSzKss83mCpMdSh7Va+WxBFdPZR3Qt8zK65rWDsJj9TYRokVhw3+jXmAaCdtmqM2b4l6qqzTX+FeZTQi4nUhuHTZ0+jj3guw+JdGS1GoPe/oWNo0mhPNkvwLLOOG4UIk5KrrzDjOFMjazBdsCacVHqSstM//xPio4fFKEjS00smXE+VGCrYS2TOMbQ==",
+            "region": "us-east-1",
+            "tags": {
+              "Name": "clc16-dev-key"
+            },
+            "tags_all": {
+              "Ambiente": "dev",
+              "Gerenciado": "terraform",
+              "Name": "clc16-dev-key",
+              "Projeto": "CLC16"
+            }
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "644108293119",
+            "key_name": "clc16-dev-key",
+            "region": "us-east-1"
+          },
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ==",
+          "dependencies": [
+            "tls_private_key.chave"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_nat_gateway",
+      "name": "nat",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 0,
+          "attributes": {
+            "allocation_id": "eipalloc-09a4afd2b1763c1fa",
+            "association_id": "eipassoc-0dafe56bd556c10fc",
+            "auto_provision_zones": null,
+            "auto_scaling_ips": null,
+            "availability_mode": "zonal",
+            "availability_zone_address": [],
+            "connectivity_type": "public",
+            "id": "nat-095c99da322283f31",
+            "network_interface_id": "eni-076e10840fe024205",
+            "private_ip": "10.10.2.44",
+            "public_ip": "100.61.220.46",
+            "region": "us-east-1",
+            "regional_nat_gateway_address": [],
+            "regional_nat_gateway_auto_mode": null,
+            "route_table_id": null,
+            "secondary_allocation_ids": [],
+            "secondary_private_ip_address_count": 0,
+            "secondary_private_ip_addresses": [],
+            "subnet_id": "subnet-031ccdcd5c37a93b3",
+            "tags": {
+              "Name": "clc16-dev-nat-gw-a"
+            },
+            "tags_all": {
+              "Ambiente": "dev",
+              "Gerenciado": "terraform",
+              "Name": "clc16-dev-nat-gw-a",
+              "Projeto": "CLC16"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0a4c4bef7bb42d84c"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "644108293119",
+            "id": "nat-095c99da322283f31",
+            "region": "us-east-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTgwMDAwMDAwMDAwMCwidXBkYXRlIjo2MDAwMDAwMDAwMDB9fQ==",
+          "dependencies": [
+            "aws_eip.nat",
+            "aws_internet_gateway.igw",
+            "aws_subnet.publica",
+            "aws_vpc.vpc"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route",
+      "name": "privada_nat",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 0,
+          "attributes": {
+            "carrier_gateway_id": "",
+            "core_network_arn": "",
+            "destination_cidr_block": "0.0.0.0/0",
+            "destination_ipv6_cidr_block": "",
+            "destination_prefix_list_id": "",
+            "egress_only_gateway_id": "",
+            "gateway_id": "",
+            "id": "r-rtb-02b34a187998521151080289494",
+            "instance_id": "",
+            "instance_owner_id": "",
+            "local_gateway_id": "",
+            "nat_gateway_id": "nat-095c99da322283f31",
+            "network_interface_id": "",
+            "odb_network_arn": "",
+            "origin": "CreateRoute",
+            "region": "us-east-1",
+            "route_table_id": "rtb-02b34a18799852115",
+            "state": "active",
+            "timeouts": null,
+            "transit_gateway_id": "",
+            "vpc_endpoint_id": "",
+            "vpc_peering_connection_id": ""
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "644108293119",
+            "destination_cidr_block": "0.0.0.0/0",
+            "destination_ipv6_cidr_block": null,
+            "destination_prefix_list_id": null,
+            "region": "us-east-1",
+            "route_table_id": "rtb-02b34a18799852115"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_eip.nat",
+            "aws_internet_gateway.igw",
+            "aws_nat_gateway.nat",
+            "aws_route_table.privada",
+            "aws_subnet.publica",
+            "aws_vpc.vpc"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "privada",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:us-east-1:644108293119:route-table/rtb-02b34a18799852115",
+            "id": "rtb-02b34a18799852115",
+            "owner_id": "644108293119",
+            "propagating_vgws": [],
+            "region": "us-east-1",
+            "route": [
+              {
+                "carrier_gateway_id": "",
+                "cidr_block": "0.0.0.0/0",
+                "core_network_arn": "",
+                "destination_prefix_list_id": "",
+                "egress_only_gateway_id": "",
+                "gateway_id": "",
+                "ipv6_cidr_block": "",
+                "local_gateway_id": "",
+                "nat_gateway_id": "nat-095c99da322283f31",
+                "network_interface_id": "",
+                "odb_network_arn": "",
+                "transit_gateway_id": "",
+                "vpc_endpoint_id": "",
+                "vpc_peering_connection_id": ""
+              }
+            ],
+            "tags": {
+              "Name": "clc16-dev-private-rt-a"
+            },
+            "tags_all": {
+              "Ambiente": "dev",
+              "Gerenciado": "terraform",
+              "Name": "clc16-dev-private-rt-a",
+              "Projeto": "CLC16"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0a4c4bef7bb42d84c"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "644108293119",
+            "id": "rtb-02b34a18799852115",
+            "region": "us-east-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_vpc.vpc"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "privada_1c",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:us-east-1:644108293119:route-table/rtb-0af619f0e1b27435e",
+            "id": "rtb-0af619f0e1b27435e",
+            "owner_id": "644108293119",
+            "propagating_vgws": [],
+            "region": "us-east-1",
+            "route": [],
+            "tags": {
+              "Name": "clc16-dev-private-rt-1c"
+            },
+            "tags_all": {
+              "Ambiente": "dev",
+              "Gerenciado": "terraform",
+              "Name": "clc16-dev-private-rt-1c",
+              "Projeto": "CLC16"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0a4c4bef7bb42d84c"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "644108293119",
+            "id": "rtb-0af619f0e1b27435e",
+            "region": "us-east-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_vpc.vpc"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "publica",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:us-east-1:644108293119:route-table/rtb-042c3dbf476906105",
+            "id": "rtb-042c3dbf476906105",
+            "owner_id": "644108293119",
+            "propagating_vgws": [],
+            "region": "us-east-1",
+            "route": [
+              {
+                "carrier_gateway_id": "",
+                "cidr_block": "0.0.0.0/0",
+                "core_network_arn": "",
+                "destination_prefix_list_id": "",
+                "egress_only_gateway_id": "",
+                "gateway_id": "igw-0378af875418830a9",
+                "ipv6_cidr_block": "",
+                "local_gateway_id": "",
+                "nat_gateway_id": "",
+                "network_interface_id": "",
+                "odb_network_arn": "",
+                "transit_gateway_id": "",
+                "vpc_endpoint_id": "",
+                "vpc_peering_connection_id": ""
+              }
+            ],
+            "tags": {
+              "Name": "clc16-dev-public-rt"
+            },
+            "tags_all": {
+              "Ambiente": "dev",
+              "Gerenciado": "terraform",
+              "Name": "clc16-dev-public-rt",
+              "Projeto": "CLC16"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0a4c4bef7bb42d84c"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "644108293119",
+            "id": "rtb-042c3dbf476906105",
+            "region": "us-east-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_internet_gateway.igw",
+            "aws_vpc.vpc"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "privada",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-09b35aefae8a8ad0d",
+            "region": "us-east-1",
+            "route_table_id": "rtb-02b34a18799852115",
+            "subnet_id": "subnet-05359ef503225fc1d",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "644108293119",
+            "id": "rtbassoc-09b35aefae8a8ad0d",
+            "region": "us-east-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_route_table.privada",
+            "aws_subnet.privada",
+            "aws_vpc.vpc"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "publica",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-053da6e144e7779e1",
+            "region": "us-east-1",
+            "route_table_id": "rtb-042c3dbf476906105",
+            "subnet_id": "subnet-031ccdcd5c37a93b3",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "644108293119",
+            "id": "rtbassoc-053da6e144e7779e1",
+            "region": "us-east-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_internet_gateway.igw",
+            "aws_route_table.publica",
+            "aws_subnet.publica",
+            "aws_vpc.vpc"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "state",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "status": "tainted",
+          "schema_version": 0,
+          "attributes": {
+            "acceleration_status": "",
+            "acl": null,
+            "arn": "arn:aws:s3:::terraform-state-keller-clc16-644108293119-us-east-1-an",
+            "bucket": "terraform-state-keller-clc16-644108293119-us-east-1-an",
+            "bucket_domain_name": "terraform-state-keller-clc16-644108293119-us-east-1-an.s3.amazonaws.com",
+            "bucket_namespace": "account-regional",
+            "bucket_prefix": "",
+            "bucket_region": null,
+            "bucket_regional_domain_name": "terraform-state-keller-clc16-644108293119-us-east-1-an.s3.us-east-1.amazonaws.com",
+            "cors_rule": [],
+            "force_destroy": false,
+            "grant": [
+              {
+                "id": "de1a497575c80abeb37f3c65c3bbf0b49226f8bf7aee80fed7dc30c715fcd6c2",
+                "permissions": [
+                  "FULL_CONTROL"
+                ],
+                "type": "CanonicalUser",
+                "uri": ""
+              }
+            ],
+            "hosted_zone_id": "Z3AQBSTGFYJSTF",
+            "id": "terraform-state-keller-clc16-644108293119-us-east-1-an",
+            "lifecycle_rule": [],
+            "logging": [],
+            "object_lock_configuration": null,
+            "object_lock_enabled": null,
+            "policy": "",
+            "region": "us-east-1",
+            "replication_configuration": [],
+            "request_payer": "BucketOwner",
+            "server_side_encryption_configuration": [
+              {
+                "rule": [
+                  {
+                    "apply_server_side_encryption_by_default": [
+                      {
+                        "kms_master_key_id": "",
+                        "sse_algorithm": "AES256"
+                      }
+                    ],
+                    "bucket_key_enabled": false
+                  }
+                ]
+              }
+            ],
+            "tags": {
+              "Name": "clc16-dev-tfstate"
+            },
+            "tags_all": {
+              "Ambiente": "dev",
+              "Gerenciado": "terraform",
+              "Name": "clc16-dev-tfstate",
+              "Projeto": "CLC16"
+            },
+            "timeouts": null,
+            "versioning": [
+              {
+                "enabled": false,
+                "mfa_delete": false
+              }
+            ],
+            "website": [],
+            "website_domain": null,
+            "website_endpoint": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjM2MDAwMDAwMDAwMDAsInJlYWQiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "data.aws_caller_identity.atual",
+            "data.aws_region.atual"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "instancias",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:us-east-1:644108293119:security-group/sg-0fe4e4600b69e2ff2",
+            "description": "Security group das instancias EC2",
+            "egress": [
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "Saida liberada",
+                "from_port": 0,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "-1",
+                "security_groups": [],
+                "self": false,
+                "to_port": 0
+              }
+            ],
+            "id": "sg-0fe4e4600b69e2ff2",
+            "ingress": [
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "HTTP",
+                "from_port": 80,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [],
+                "self": false,
+                "to_port": 80
+              },
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "SSH",
+                "from_port": 22,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [],
+                "self": false,
+                "to_port": 22
+              }
+            ],
+            "name": "clc16-dev-instancias-sg",
+            "name_prefix": "",
+            "owner_id": "644108293119",
+            "region": "us-east-1",
+            "revoke_rules_on_delete": false,
+            "tags": {
+              "Name": "clc16-dev-instancias-sg"
+            },
+            "tags_all": {
+              "Ambiente": "dev",
+              "Gerenciado": "terraform",
+              "Name": "clc16-dev-instancias-sg",
+              "Projeto": "CLC16"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0a4c4bef7bb42d84c"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "644108293119",
+            "id": "sg-0fe4e4600b69e2ff2",
+            "region": "us-east-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6OTAwMDAwMDAwMDAwfSwic2NoZW1hX3ZlcnNpb24iOiIxIn0=",
+          "dependencies": [
+            "aws_vpc.vpc"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "privada",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:us-east-1:644108293119:subnet/subnet-05359ef503225fc1d",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "us-east-1a",
+            "availability_zone_id": "use1-az1",
+            "cidr_block": "10.10.3.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-05359ef503225fc1d",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_ipam_pool_id": null,
+            "ipv6_native": false,
+            "ipv6_netmask_length": null,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": false,
+            "outpost_arn": "",
+            "owner_id": "644108293119",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "region": "us-east-1",
+            "tags": {
+              "Name": "clc16-dev-private-subnet-a"
+            },
+            "tags_all": {
+              "Ambiente": "dev",
+              "Gerenciado": "terraform",
+              "Name": "clc16-dev-private-subnet-a",
+              "Projeto": "CLC16"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0a4c4bef7bb42d84c"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "644108293119",
+            "id": "subnet-05359ef503225fc1d",
+            "region": "us-east-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "aws_vpc.vpc"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "publica",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:us-east-1:644108293119:subnet/subnet-031ccdcd5c37a93b3",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "us-east-1a",
+            "availability_zone_id": "use1-az1",
+            "cidr_block": "10.10.2.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-031ccdcd5c37a93b3",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_ipam_pool_id": null,
+            "ipv6_native": false,
+            "ipv6_netmask_length": null,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": true,
+            "outpost_arn": "",
+            "owner_id": "644108293119",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "region": "us-east-1",
+            "tags": {
+              "Name": "clc16-dev-public-subnet-a"
+            },
+            "tags_all": {
+              "Ambiente": "dev",
+              "Gerenciado": "terraform",
+              "Name": "clc16-dev-public-subnet-a",
+              "Projeto": "CLC16"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0a4c4bef7bb42d84c"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "644108293119",
+            "id": "subnet-031ccdcd5c37a93b3",
+            "region": "us-east-1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "aws_vpc.vpc"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_vpc",
+      "name": "vpc",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:us-east-1:644108293119:vpc/vpc-0a4c4bef7bb42d84c",
+            "assign_generated_ipv6_cidr_block": false,
+            "cidr_block": "10.10.0.0/16",
+            "default_network_acl_id": "acl-0d68204ab9d9f0a89",
+            "default_route_table_id": "rtb-04839e345007508c9",
+            "default_security_group_id": "sg-04bd0c5b5998bc238",
+            "dhcp_options_id": "dopt-0c97c4f82d8f5db26",
+            "enable_dns_hostnames": true,
+            "enable_dns_support": true,
+            "enable_network_address_usage_metrics": false,
+            "id": "vpc-0a4c4bef7bb42d84c",
+            "instance_tenancy": "default",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_association_id": "",
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_network_border_group": "",
+            "ipv6_ipam_pool_id": "",
+            "ipv6_netmask_length": 0,
+            "main_route_table_id": "rtb-04839e345007508c9",
+            "owner_id": "644108293119",
+            "region": "us-east-1",
+            "tags": {
+              "Name": "clc16-dev-vpc"
+            },
+            "tags_all": {
+              "Ambiente": "dev",
+              "Gerenciado": "terraform",
+              "Name": "clc16-dev-vpc",
+              "Projeto": "CLC16"
+            }
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "644108293119",
+            "id": "vpc-0a4c4bef7bb42d84c",
+            "region": "us-east-1"
+          },
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_vpc_security_group_egress_rule",
+      "name": "saida",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:us-east-1:644108293119:security-group-rule/sgr-0d358f64e3c6cf5ab",
+            "cidr_ipv4": "0.0.0.0/0",
+            "cidr_ipv6": null,
+            "description": "Saida liberada",
+            "from_port": null,
+            "id": "sgr-0d358f64e3c6cf5ab",
+            "ip_protocol": "-1",
+            "prefix_list_id": null,
+            "referenced_security_group_id": null,
+            "region": "us-east-1",
+            "security_group_id": "sg-0fe4e4600b69e2ff2",
+            "security_group_rule_id": "sgr-0d358f64e3c6cf5ab",
+            "tags": null,
+            "tags_all": {
+              "Ambiente": "dev",
+              "Gerenciado": "terraform",
+              "Projeto": "CLC16"
+            },
+            "to_port": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "644108293119",
+            "id": "sgr-0d358f64e3c6cf5ab",
+            "region": "us-east-1"
+          },
+          "dependencies": [
+            "aws_security_group.instancias",
+            "aws_vpc.vpc"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_vpc_security_group_ingress_rule",
+      "name": "entrada",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": "http",
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:us-east-1:644108293119:security-group-rule/sgr-0f16a8a672a76ebb9",
+            "cidr_ipv4": "0.0.0.0/0",
+            "cidr_ipv6": null,
+            "description": "HTTP",
+            "from_port": 80,
+            "id": "sgr-0f16a8a672a76ebb9",
+            "ip_protocol": "tcp",
+            "prefix_list_id": null,
+            "referenced_security_group_id": null,
+            "region": "us-east-1",
+            "security_group_id": "sg-0fe4e4600b69e2ff2",
+            "security_group_rule_id": "sgr-0f16a8a672a76ebb9",
+            "tags": {
+              "Name": "clc16-dev-http"
+            },
+            "tags_all": {
+              "Ambiente": "dev",
+              "Gerenciado": "terraform",
+              "Name": "clc16-dev-http",
+              "Projeto": "CLC16"
+            },
+            "to_port": 80
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "644108293119",
+            "id": "sgr-0f16a8a672a76ebb9",
+            "region": "us-east-1"
+          },
+          "dependencies": [
+            "aws_security_group.instancias",
+            "aws_vpc.vpc"
+          ]
+        },
+        {
+          "index_key": "ssh",
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:us-east-1:644108293119:security-group-rule/sgr-09b2e7d2c50bbdd5a",
+            "cidr_ipv4": "0.0.0.0/0",
+            "cidr_ipv6": null,
+            "description": "SSH",
+            "from_port": 22,
+            "id": "sgr-09b2e7d2c50bbdd5a",
+            "ip_protocol": "tcp",
+            "prefix_list_id": null,
+            "referenced_security_group_id": null,
+            "region": "us-east-1",
+            "security_group_id": "sg-0fe4e4600b69e2ff2",
+            "security_group_rule_id": "sgr-09b2e7d2c50bbdd5a",
+            "tags": {
+              "Name": "clc16-dev-ssh"
+            },
+            "tags_all": {
+              "Ambiente": "dev",
+              "Gerenciado": "terraform",
+              "Name": "clc16-dev-ssh",
+              "Projeto": "CLC16"
+            },
+            "to_port": 22
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "644108293119",
+            "id": "sgr-09b2e7d2c50bbdd5a",
+            "region": "us-east-1"
+          },
+          "dependencies": [
+            "aws_security_group.instancias",
+            "aws_vpc.vpc"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "local_sensitive_file",
+      "name": "chave_pem",
+      "provider": "provider[\"registry.terraform.io/hashicorp/local\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "content": "-----BEGIN RSA PRIVATE KEY-----\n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\n-----END RSA PRIVATE KEY-----\n",
+            "content_base64": null,
+            "content_base64sha256": "oZxPtCJXcCVMyrgWakm/wbGvDunMMeSxvYhZ51nGX2I=",
+            "content_base64sha512": "d9W0/fEd9R3U+ioAK75c5E4vjw0YtxOpaGDeGdP9nSkruc30nPZBJpu54w+Kpp1KiQ2dR6poMmj8Gzsy9FlMvg==",
+            "content_md5": "bd47827bf8dc0352e64c1fe5fbc8d365",
+            "content_sha1": "5588f9afe426f09eae3795902e29847e8a9607d4",
+            "content_sha256": "a19c4fb4225770254ccab8166a49bfc1b1af0ee9cc31e4b1bd8859e759c65f62",
+            "content_sha512": "77d5b4fdf11df51dd4fa2a002bbe5ce44e2f8f0d18b713a96860de19d3fd9d292bb9cdf49cf641269bb9e30f8aa69d4a890d9d47aa683268fc1b3b32f4594cbe",
+            "directory_permission": "0700",
+            "file_permission": "0400",
+            "filename": "./clc16-dev-key.pem",
+            "id": "5588f9afe426f09eae3795902e29847e8a9607d4",
+            "source": null
+          },
+          "sensitive_attributes": [
+            [
+              {
+                "type": "get_attr",
+                "value": "content"
+              }
+            ],
+            [
+              {
+                "type": "get_attr",
+                "value": "content_base64"
+              }
+            ]
+          ],
+          "identity_schema_version": 0,
+          "dependencies": [
+            "tls_private_key.chave"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "tls_private_key",
+      "name": "chave",
+      "provider": "provider[\"registry.terraform.io/hashicorp/tls\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "algorithm": "RSA",
+            "ecdsa_curve": "P224",
+            "id": "5c46147dec4a51d7d45c73cd50b0eccd54eaf1d3",
+            "private_key_openssh": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAACFwAAAAdz\nc2gtcnNhAAAAAwEAAQAAAgEAzrTfy9nwYz0MoZP8K4d/xR0BNL+o76QQi5J2tVWd\nbeYWplN0yPtkpf6xkqfxdeYkPM6fDeSdXJFX3cg8VvL+GIcCy/Emh6yUDrbRsaPa\n2Vr1qbcuvAvBdFQd1qFeaZaOu5LOhHZEcFq7zZi7RnXLq9pwqOEYg/0VS2+5MW0w\nRDHJO1mZu2+jf5AzZsyPXmdlXKP5eEMaVE93enZCtYRZlULlvOXvctDAnL0/XxHr\nF2YS0I4RiQ6Cgxgc6Gvf4ElrnzG0+MygaZlXerMEhND1qjTW1l2J/6jKuBKFjSZT\nZNotduq+MsTXblQXtck0THGKGNLrc0XqNZDuUP/V/fwDL0Y4P2nApgPYOAeFb6Rq\nUPKiJdGULjqFyGpL41dI68z30lGq9w07aOueo0XzRa7PMdjtfENpp/zPcDGpNn12\ncL7/pP5+qZk+0XRyZ3UTYBYdYE8Zof1VC/pH/5jyzdfT8v3m3py7Vphyk9hg7xjw\n75s9uNi1y8EsyrLPN5gqTHUoe1WvlsQRXT2Ud0LfMyuua1g7CY/U2EaJFYcN/o15\ngGgnbZqjNm+Jeqqs01/hXmU0IuJ1Ibh02dPo494LsPiXRktRqD3v6FjaNJoTzZL8\nCyzjhuFCJOSq68w4zhTI2swXbAmnFR6krLTP/8T4qOHxShI0tNLJlxPlRgq2Etkz\njG0AAAc4RkE4+kZBOPoAAAAHc3NoLXJzYQAAAgEAzrTfy9nwYz0MoZP8K4d/xR0B\nNL+o76QQi5J2tVWdbeYWplN0yPtkpf6xkqfxdeYkPM6fDeSdXJFX3cg8VvL+GIcC\ny/Emh6yUDrbRsaPa2Vr1qbcuvAvBdFQd1qFeaZaOu5LOhHZEcFq7zZi7RnXLq9pw\nqOEYg/0VS2+5MW0wRDHJO1mZu2+jf5AzZsyPXmdlXKP5eEMaVE93enZCtYRZlULl\nvOXvctDAnL0/XxHrF2YS0I4RiQ6Cgxgc6Gvf4ElrnzG0+MygaZlXerMEhND1qjTW\n1l2J/6jKuBKFjSZTZNotduq+MsTXblQXtck0THGKGNLrc0XqNZDuUP/V/fwDL0Y4\nP2nApgPYOAeFb6RqUPKiJdGULjqFyGpL41dI68z30lGq9w07aOueo0XzRa7PMdjt\nfENpp/zPcDGpNn12cL7/pP5+qZk+0XRyZ3UTYBYdYE8Zof1VC/pH/5jyzdfT8v3m\n3py7Vphyk9hg7xjw75s9uNi1y8EsyrLPN5gqTHUoe1WvlsQRXT2Ud0LfMyuua1g7\nCY/U2EaJFYcN/o15gGgnbZqjNm+Jeqqs01/hXmU0IuJ1Ibh02dPo494LsPiXRktR\nqD3v6FjaNJoTzZL8CyzjhuFCJOSq68w4zhTI2swXbAmnFR6krLTP/8T4qOHxShI0\ntNLJlxPlRgq2EtkzjG0AAAADAQABAAACAC19O5T6eL72I+35CbEwqAsiZ24K0awv\nMF7u1AXy+erCDHD9A8HpJQyswLpUEDzQcWAaXoFpssG40JvjoXfHEOkn6RMllkOc\nVJbqX7pWo2Za8J4xTG0grymhC1H9ADB/bBjWZXFcL5KEPTkxJ+GJMdG3iDx6EPGX\nBBUuWJSKgWk4hZ70iHLpzhLYEp/IW7K8UV+yTEfNiKFOPa5rESIuJqLE7pcECQ58\n5y53LVeIM3LaSUCxSyWc1lbwOwhhGQscTT1i7H8mVRT4JHrBo7hw3edfqnnRavmi\n1T3uAYr/CLI0m3XEkifNDtXeVrtwNHywLeJppFwhYjn4k6Gqs5ap268p5VqgcV1n\n0rN8/GUe3Z5gvReT8ZfuWacHLErU5IJmiS6FWMJUTG0IZqPOs3rFfWMvAQvosuSw\nKho4OUAs/4+JP80xiNdC73Jley5nxWFOA303UejJ2C++uFQXafrr1/vsVpOMTynk\nt+Hxm9ckOhOzYzwCr8nGdn4/pj7SkxfunB13zKNnxtO43ZrVB6ZqjGXA0V5aYc93\nHZKsY3bBPqx23oLbEJ4aoRykGTQq1kNnrm+sGWgIoU4yD1JWQVrcHzuG4GDn8r1I\nt/S5SFXhB20MDZ/9Bfr4GWNQKZVaP+lq/xUsFxMe6NkMDLCHBO3cvbchKiWzCueZ\nck/l9CO/+KGXAAABAQDdbCi+xXr75G3Vtb2Kq7DG41h6XW+5oQfNoMS4TH976XzR\njhAPDeVfUbp1lpZMQsUFCF+KoszFPy0xGtvtxgGhI7KZLsbxezDuz7V1h63rYBtD\nFCFCuBjc1Ns1VJ1M13Vs8VzuSI+LEh9gNXTRLNTUzTibEv6cU2+9Rv1TXYooERTc\nGx8ytc08Rm1vjDY1ZhEJMyv3SG0LDwVelo0UmEQ3CdXvHDxMfccNo88ZZ66TRlFv\nGiBr0ymViac6FD8iIgY9l+nxqIcGL5MsVO1m926Y/1pPtxapEygyyFRioCAsa5O5\ncTNGfVpe5JD/dzQJMHU/y5zrzFuTXhz5aAy13DhMAAABAQDoe7KHoyyYX2jc5fZF\nzIUQiDFsU5tJXZMzLOEQ9okjNKjMDvtimMek57d0NAra7MTghFoFNLUjTEe/HoLO\n1EQi3HPI0eck8MtkeIAV3eHSlV/2hj8QEnHfDIT3vGTnheU2KxD1ebvSpuaTLmo/\npdWmLRMvb1bJsVVT4TW5sXSa1P23P1lYqx90znzZRAF/5C3H799xUyyr2nPHKebF\nJaIxAimMiRnu55fKn0ReeS35UbkASHw8uE2oEiAfIy91oW2QKUhZVTjauf8zBpmR\nywI2D2VVhofQ+w8ShrfugEZ+9rIRYmiK/GA1vfisHdPrgrLoslShko2KCQWuCrJV\nw4tfAAABAQDjnax5GySSPrd5yktP/rdZVDasbUeaW505jBUzq1ovyp2/qivNu0CW\nADvpDDZUHelvgmcJrdifeTGDDMRhaqbJbfljgT13UY8Vy/yH4xHN1Zm3+JqoTTuP\n+2DKTXhblDcLGFPT9LwC/iw+0e15qT+4nAo+Rc0C6JT9cA2xmfbygn3Oigbv8ZaM\nf02ImR5ESK+6ZQFsOOFO7J5lP3n42T88g/DJzOC+GNDLBZxaUXS3N+sMyDAMZLJh\nb1P9dwBPNVzMYH7Fsua9jSRCuZ2FrmuDRdZKuVCpW5z5pqDsHu0EgyyPnlWwy2+Q\nOwLebmquZF5mTqC+661LT472nWm5RoezAAAAAAEC\n-----END OPENSSH PRIVATE KEY-----\n",
+            "private_key_pem": "-----BEGIN RSA PRIVATE KEY-----\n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\n-----END RSA PRIVATE KEY-----\n",
+            "private_key_pem_pkcs8": "-----BEGIN PRIVATE KEY-----\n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\n5JD/dzQJMHU/y5zrzFuTXhz5aAy13DhM\n-----END PRIVATE KEY-----\n",
+            "public_key_fingerprint_md5": "53:65:78:20:51:08:6f:b8:9a:0a:f6:17:07:02:8c:49",
+            "public_key_fingerprint_sha256": "SHA256:40wuZ/ULikf5eZS6z62+BFGVjqMHe1Ll3i0/IGxMjrQ",
+            "public_key_openssh": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDOtN/L2fBjPQyhk/wrh3/FHQE0v6jvpBCLkna1VZ1t5hamU3TI+2Sl/rGSp/F15iQ8zp8N5J1ckVfdyDxW8v4YhwLL8SaHrJQOttGxo9rZWvWpty68C8F0VB3WoV5plo67ks6EdkRwWrvNmLtGdcur2nCo4RiD/RVLb7kxbTBEMck7WZm7b6N/kDNmzI9eZ2Vco/l4QxpUT3d6dkK1hFmVQuW85e9y0MCcvT9fEesXZhLQjhGJDoKDGBzoa9/gSWufMbT4zKBpmVd6swSE0PWqNNbWXYn/qMq4EoWNJlNk2i126r4yxNduVBe1yTRMcYoY0utzReo1kO5Q/9X9/AMvRjg/acCmA9g4B4VvpGpQ8qIl0ZQuOoXIakvjV0jrzPfSUar3DTto656jRfNFrs8x2O18Q2mn/M9wMak2fXZwvv+k/n6pmT7RdHJndRNgFh1gTxmh/VUL+kf/mPLN19Py/ebenLtWmHKT2GDvGPDvmz242LXLwSzKss83mCpMdSh7Va+WxBFdPZR3Qt8zK65rWDsJj9TYRokVhw3+jXmAaCdtmqM2b4l6qqzTX+FeZTQi4nUhuHTZ0+jj3guw+JdGS1GoPe/oWNo0mhPNkvwLLOOG4UIk5KrrzDjOFMjazBdsCacVHqSstM//xPio4fFKEjS00smXE+VGCrYS2TOMbQ==\n",
+            "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAzrTfy9nwYz0MoZP8K4d/\nxR0BNL+o76QQi5J2tVWdbeYWplN0yPtkpf6xkqfxdeYkPM6fDeSdXJFX3cg8VvL+\nGIcCy/Emh6yUDrbRsaPa2Vr1qbcuvAvBdFQd1qFeaZaOu5LOhHZEcFq7zZi7RnXL\nq9pwqOEYg/0VS2+5MW0wRDHJO1mZu2+jf5AzZsyPXmdlXKP5eEMaVE93enZCtYRZ\nlULlvOXvctDAnL0/XxHrF2YS0I4RiQ6Cgxgc6Gvf4ElrnzG0+MygaZlXerMEhND1\nqjTW1l2J/6jKuBKFjSZTZNotduq+MsTXblQXtck0THGKGNLrc0XqNZDuUP/V/fwD\nL0Y4P2nApgPYOAeFb6RqUPKiJdGULjqFyGpL41dI68z30lGq9w07aOueo0XzRa7P\nMdjtfENpp/zPcDGpNn12cL7/pP5+qZk+0XRyZ3UTYBYdYE8Zof1VC/pH/5jyzdfT\n8v3m3py7Vphyk9hg7xjw75s9uNi1y8EsyrLPN5gqTHUoe1WvlsQRXT2Ud0LfMyuu\na1g7CY/U2EaJFYcN/o15gGgnbZqjNm+Jeqqs01/hXmU0IuJ1Ibh02dPo494LsPiX\nRktRqD3v6FjaNJoTzZL8CyzjhuFCJOSq68w4zhTI2swXbAmnFR6krLTP/8T4qOHx\nShI0tNLJlxPlRgq2EtkzjG0CAwEAAQ==\n-----END PUBLIC KEY-----\n",
+            "rsa_bits": 4096
+          },
+          "sensitive_attributes": [
+            [
+              {
+                "type": "get_attr",
+                "value": "private_key_openssh"
+              }
+            ],
+            [
+              {
+                "type": "get_attr",
+                "value": "private_key_pem"
+              }
+            ],
+            [
+              {
+                "type": "get_attr",
+                "value": "private_key_pem_pkcs8"
+              }
+            ]
+          ],
+          "identity_schema_version": 0
+        }
+      ]
+    }
+  ],
+  "check_results": [
+    {
+      "object_kind": "var",
+      "config_addr": "var.instancias",
+      "status": "pass",
+      "objects": [
+        {
+          "object_addr": "var.instancias",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "object_kind": "var",
+      "config_addr": "var.cidr_vpc",
+      "status": "pass",
+      "objects": [
+        {
+          "object_addr": "var.cidr_vpc",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "object_kind": "var",
+      "config_addr": "var.ambiente",
+      "status": "pass",
+      "objects": [
+        {
+          "object_addr": "var.ambiente",
+          "status": "pass"
+        }
+      ]
+    }
+  ]
+}

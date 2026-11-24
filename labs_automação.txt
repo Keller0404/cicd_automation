@@ -1,0 +1,389 @@
+
+
+git checkout -b <nomedabranche> - cria e faz checkout ao mesmo tempo
+git merge <nomedabranche>
+
+git checkout -b bugFix
+git commit
+git checkout main
+git commit
+git checkout bugFix
+git rebase main
+
+
+HEAD
+Primeiro temos que conversar sobre a "cabeça" ("HEAD"). HEAD é um nome simbólico para o commit atualmente ativo (que sofreu checkout por último) -- é essencialmente o commit sobre o qual você está trabalhando no momento.
+
+O HEAD sempre aponta para o commit mais recentemente copiado sobre a árvore de trabalho (arquivos do projeto). A maioria dos comandos do git que realizam mudanças sobre a árvore de trabalho começarão mudando o HEAD.
+
+Normalmente o HEAD aponta para o nome de uma branch (por exemplo, bugFix). Quando você commita, o status da bugFix é alterado e essa mudança ocorre também sobre o HEAD.
+
+git checkout HEAD^ - volta para o commit anterior
+
+
+git checkout HEAD~4
+git branch -f main HEAD~3
+
+git reset
+git revert
+
+Trocar123456#
+
+labsqlserver
+admin
+
+labsqlserver.czihwrcpzb8p.us-east-1.rds.amazonaws.com
+
+https://saopaulo.platformcon.com/pt/
+https://community2.cncf.io/events/details/cncf-kcd-brasil-presents-kcd-sao-paulo-2026/
+https://platformdays.com.br/
+
+https://www.youtube.com/watch?v=bhw4-Kq_RPs
+
+labs
+https://awsacademy.instructure.com/courses/184541/modules/items/18220982 - usuario impacta - ambiente postgre - database
+https://awsacademy.instructure.com/courses/188703/modules/items/18665018  - new lab - keller.rp@gmail.com
+https://awsacademy.instructure.com/courses/192404/modules/items/19041086  - lab automação- usuario impacta 
+https://awsacademy.instructure.com/courses/196276/modules/items/19427847 - new lab - usuario impacta
+
+
+
+https://drive.google.com/drive/u/1/folders/1eFnerrX_profX_riL2pcZesedlAxPfyv -drive impacta
+https://mail.google.com/mail/u/1/#inbox - email impacta
+
+
+https://impacta.orchestra4edu.com/turma/MBA%20CLC%20%26%20DevOps_16
+https://account.impacta.edu.br/
+
+############
+
+
+CREATE TABLE orders (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  customer VARCHAR(100),
+  amount DECIMAL(10,2),
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO orders (customer, amount) VALUES
+('Alice', 100.00),
+('Bob', 50.00),
+('Carol', 75.50);
+
+select *  from orders;
+
+delete from orders;
+
+
+INSERT INTO orders (customer, amount) VALUES
+('Keller', 100.00),
+('Melissa', 50.00),
+('Ian', 75.50);
+
+
+Error Code 1175
+SET SQL_SAFE_UPDATES = 0;
+DELETE FROM orders;
+SET SQL_SAFE_UPDATES = 1;
+
+
+SELECT @@hostname     AS servidor,
+       @@port         AS porta,
+       @@version      AS versao,
+       DATABASE()     AS banco_atual,
+       CURRENT_USER() AS usuario;
+	   
+	   
+	   
+	   
+	glpat-sJLBwizp9cuc92NORHOzCmM6MQpvOjEKdTpwbndwbQ8.01.170cb0myd
+	
+	glpat-sJLBwizp9cuc92NORHOzCmM6MQpvOjEKdTpwbndwbQ8.01.170cb0myd
+	
+	
+		
+	
+	https://gitlab.com/elifas.horacio/dbre-lab
+	
+	
+	
+	https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_instance
+	
+	
+sudo yum install -y yum-utils shadow-utils
+sudo yum-config-manager --add-repo https://rpm.releases.hashicorp.com/AmazonLinux/hashicorp.repo
+sudo yum install terraform
+
+
+provider "aws" {
+  region = "us-east-1"
+}
+
+resource "aws_db_instance" "postgres" {
+  identifier             = "postgres-lab-terraform"
+  engine                 = "postgres"
+  engine_version         = "17"
+  instance_class         = "db.t3.micro"
+  allocated_storage      = 20
+  storage_type           = "gp3"
+  storage_encrypted      = true
+  db_name                = "Test"
+  username               = "postgres"
+  password               = "Mudar123!"
+  skip_final_snapshot    = true
+  publicly_accessible    = true
+  backup_retention_period = 7
+}
+
+output "rds_endpoint" {
+  value     = aws_db_instance.postgres.endpoint
+  sensitive = true
+}
+
+
+
+nano .gitlab-ci.yml
+stages:
+  - migrate
+
+flyway-migrate:
+  stage: migrate
+  image:
+    name: flyway/flyway:10
+    entrypoint: [""]
+  script:
+    - flyway -configFiles=flyway/flyway.conf migrate
+	
+	
+	- git checkout master
+  - Branch a partir do Master
+    
+- git pull
+  - Refresh do master
+    
+- git checkout -b read-replica-db-tal
+  - Cria branch local
+    
+- faz sua alteração
+  - Ajustes necessarios nos arquivos que estao no git
+    
+- git status
+  - Visualiza arquivos alterados para adicionar no repositorio apos alterações
+    
+- git add <files>
+  - Adiciona os arquivos alterados
+    
+- git commit -m "texto"
+  - Adiciona uma mensagem amigavel para referenciar as alterações
+    
+- git push --set-upstream origin branch
+  - envia arquivos para o bucket de destino
+  - Fazer o Pull Request
+  - No push ja dá a URL para o PR, marque a opcao deletar o branch apos o merge
+  
+  
+  bd-lab-impacta-kellerrp-cluster
+  
+  
+  ###############
+  
+  
+  ~ $ cd lab/
+lab $ s -ltr
+bash: s: command not found
+lab $ ls -ltr
+total 156368
+-rw-r--r--. 1 cloudshell-user cloudshell-user 160114792 Oct 31  2023 flyway-commandline-10.0.0-linux-x64.tar.gz
+drwxr-xr-x. 5 cloudshell-user cloudshell-user      4096 Oct  7 00:11 dbare-lab
+lab $ cd
+~ $ sudo su 
+bash-5.2# ls -ltr
+total 4
+drwxr-xr-x. 3 cloudshell-user cloudshell-user 4096 Oct  6 23:43 lab
+bash-5.2# cd lab/
+bash-5.2# ls -ltr
+total 156368
+-rw-r--r--. 1 cloudshell-user cloudshell-user 160114792 Oct 31  2023 flyway-commandline-10.0.0-linux-x64.tar.gz
+drwxr-xr-x. 5 cloudshell-user cloudshell-user      4096 Oct  7 00:11 dbare-lab
+bash-5.2# cd dbare-lab/
+bash-5.2# ls -ltr
+total 16
+-rw-r--r--. 1 cloudshell-user cloudshell-user 6014 Oct  6 22:40 README.md
+drwxr-xr-x. 3 cloudshell-user cloudshell-user 4096 Oct  6 23:29 flyway
+drwxr-xr-x. 2 cloudshell-user cloudshell-user 4096 Oct  6 23:42 terraform-lab
+bash-5.2# ls -ltra
+total 32
+-rw-r--r--. 1 cloudshell-user cloudshell-user 6014 Oct  6 22:40 README.md
+drwxr-xr-x. 3 cloudshell-user cloudshell-user 4096 Oct  6 23:29 flyway
+drwxr-xr-x. 2 cloudshell-user cloudshell-user 4096 Oct  6 23:42 terraform-lab
+drwxr-xr-x. 3 cloudshell-user cloudshell-user 4096 Oct  6 23:43 ..
+-rw-r--r--. 1 cloudshell-user cloudshell-user  176 Oct  7 00:11 .gitlab-ci.yml
+drwxr-xr-x. 5 cloudshell-user cloudshell-user 4096 Oct  7 00:11 .
+drwxr-xr-x. 7 cloudshell-user cloudshell-user 4096 Oct  7 00:12 .git
+bash-5.2# vi .gitlab-ci.yml 
+bash-5.2# ls -ltr
+  1 
+total 16
+-rw-r--r--. 1 cloudshell-user cloudshell-user 6014 Oct  6 22:40 README.md
+drwxr-xr-x. 3 cloudshell-user cloudshell-user 4096 Oct  6 23:29 flyway
+drwxr-xr-x. 2 cloudshell-user cloudshell-user 4096 Oct  6 23:42 terraform-lab
+bash-5.2# cat .gitlab-ci.yml 
+stages:
+    - migrate
+
+flyway-migrate:
+  stage: migrate
+  image:
+    name: flyway/flyway:10
+    entrypoint: [""]
+  script:
+    - flyway -configFiles=flyway/flyway.conf migrate
+bash-5.2# ls -ltr
+total 16
+-rw-r--r--. 1 cloudshell-user cloudshell-user 6014 Oct  6 22:40 README.md
+drwxr-xr-x. 3 cloudshell-user cloudshell-user 4096 Oct  6 23:29 flyway
+drwxr-xr-x. 2 cloudshell-user cloudshell-user 4096 Oct  6 23:42 terraform-lab
+bash-5.2# cd flyway/
+bash-5.2# ls -ltr
+total 8
+-rw-r--r--. 1 cloudshell-user cloudshell-user  141 Oct  6 23:29 flyway.conf
+drwxr-xr-x. 2 cloudshell-user cloudshell-user 4096 Oct  7 00:00 sql
+bash-5.2# cat flyway.conf 
+
+flyway.url=jdbc:postgresql://<ENDPOINT-RDS>:5432/Test
+flyway.user=postgres
+flyway.password=Lab12345!
+flyway.locations=filesystem:flyway/sql
+bash-5.2# vi flyway.conf 
+bash-5.2# ld -lyt
+bash: ld: command not found
+bash-5.2# ls -ltr
+total 8
+drwxr-xr-x. 2 cloudshell-user cloudshell-user 4096 Oct  7 00:00 sql
+-rw-r--r--. 1 cloudshell-user cloudshell-user  190 Oct  7 01:59 flyway.conf
+bash-5.2# git add flyway.conf 
+bash-5.2# git commit -m "flywayv2"
+[dev1 f0683cb] flywayv2
+ Committer: root <root@ip-10-145-106-233.us-east-1.compute.internal>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+  1 
+
+    git commit --amend --reset-author
+
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+bash-5.2# git push -u origin dev1
+Username for 'https://gitlab.com': keller.rp
+Password for 'https://keller.rp@gitlab.com': 
+Enumerating objects: 7, done.
+Counting objects: 100% (7/7), done.
+Delta compression using up to 2 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 490 bytes | 490.00 KiB/s, done.
+Total 4 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: 
+remote: To create a merge request for dev1, visit:
+remote:   https://gitlab.com/keller.rp/dbare-lab/-/merge_requests/new?merge_request%5Bsource_branch%5D=dev1
+remote: 
+To https://gitlab.com/keller.rp/dbare-lab.git
+   43c76c8..f0683cb  dev1 -> dev1
+branch 'dev1' set up to track 'origin/dev1'.
+bash-5.2# ls -ltr
+total 8
+drwxr-xr-x. 2 cloudshell-user cloudshell-user 4096 Oct  7 00:00 sql
+-rw-r--r--. 1 cloudshell-user cloudshell-user  190 Oct  7 01:59 flyway.conf
+bash-5.2# cat flyway.conf 
+
+flyway.url=jdbc:postgresql://postgres-lab-terraform.c3miu2gy0xqz.us-east-1.rds.amazonaws.com:5432/Test
+flyway.user=postgres
+flyway.password=Lab12345!
+flyway.locations=filesystem:flyway/sql
+bash-5.2# vi flyway.conf 
+bash-5.2# vi flyway.conf 
+bash-5.2# git add flyway.conf 
+bash-5.2# git commit -m "flywayv3"
+[dev1 f345382] flywayv3
+ Committer: root <root@ip-10-145-106-233.us-east-1.compute.internal>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+bash-5.2# git push -u origin dev1
+Username for 'https://gitlab.com': keller.rp
+Password for 'https://keller.rp@gitlab.com': 
+Enumerating objects: 7, done.
+Counting objects: 100% (7/7), done.
+Delta compression using up to 2 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 388 bytes | 388.00 KiB/s, done.
+Total 4 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: 
+remote: To create a merge request for dev1, visit:
+remote:   https://gitlab.com/keller.rp/dbare-lab/-/merge_requests/new?merge_request%5Bsource_branch%5D=dev1
+remote: 
+To https://gitlab.com/keller.rp/dbare-lab.git
+   f0683cb..f345382  dev1 -> dev1
+branch 'dev1' set up to track 'origin/dev1'.
+bash-5.2# ls -ltr
+total 8
+drwxr-xr-x. 2 cloudshell-user cloudshell-user 4096 Oct  7 00:00 sql
+-rw-r--r--. 1 cloudshell-user cloudshell-user  190 Oct  7 02:07 flyway.conf
+bash-5.2# cd sql
+bash-5.2# ls -ltr
+total 16
+-rw-r--r--. 1 cloudshell-user cloudshell-user  88 Oct  6 23:34 V1__create_clientes.sql
+-rw-r--r--. 1 cloudshell-user cloudshell-user  53 Oct  6 23:59 V2__add_email_column.sql
+-rw-r--r--. 1 cloudshell-user cloudshell-user 165 Oct  7 00:00 V3__insert_initial_clients.sql
+-rw-r--r--. 1 cloudshell-user cloudshell-user  53 Oct  7 00:00 V4__index_email.sql
+bash-5.2# git add .
+bash-5.2# git commit -m "sql"
+[dev1 5ceba38] sql
+ Committer: root <root@ip-10-145-106-233.us-east-1.compute.internal>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 3 files changed, 11 insertions(+)
+ create mode 100644 flyway/sql/V2__add_email_column.sql
+ create mode 100644 flyway/sql/V3__insert_initial_clients.sql
+ create mode 100644 flyway/sql/V4__index_email.sql
+bash-5.2# git push -u origin dev1
+Username for 'https://gitlab.com': keller.rp
+Password for 'https://keller.rp@gitlab.com': 
+Enumerating objects: 10, done.
+Counting objects: 100% (10/10), done.
+Delta compression using up to 2 threads
+Compressing objects: 100% (7/7), done.
+Writing objects: 100% (7/7), 760 bytes | 760.00 KiB/s, done.
+Total 7 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: 
+remote: To create a merge request for dev1, visit:
+remote:   https://gitlab.com/keller.rp/dbare-lab/-/merge_requests/new?merge_request%5Bsource_branch%5D=dev1
+remote: 
+To https://gitlab.com/keller.rp/dbare-lab.git
+   f345382..5ceba38  dev1 -> dev1
+branch 'dev1' set up to track 'origin/dev1'.

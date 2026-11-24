@@ -1,0 +1,74 @@
+delete vpc defulta nao tem nome - dar nome
+
+aws ec2 create-tags --resources vpc-0d688057966fcdb7a --tags Key=Name,Value=VPC-Padrao
+
+
+#!/bin/bash
+set -e
+
+NOME_VPC="$1"
+VPC_ID=$(aws ec2 describe-vpcs --filters "Name=tag:Name,Values=$NOME_VPC" \
+  --query "Vpcs[0].VpcId" --output text)
+
+if [ "$VPC_ID" == "None" ]; then
+  echo "VPC '$NOME_VPC' não encontrada."; exit 1
+fi
+
+read -p "Apagar a VPC $VPC_ID e TODAS as dependências? (s/N) " RESP
+[ "$RESP" != "s" ] && exit 0
+
+echo "Encerrando instâncias..."
+INST=$(aws ec2 describe-instances --filters "Name=vpc-id,Values=$VPC_ID" \
+  "Name=instance-state-name,Values=pending,running,stopping,stopped" \
+  --query "Reservations[].Instances[].InstanceId" --output text)
+if [ -n "$INST" ]; then
+  aws ec2 terminate-instances --instance-ids $INST > /dev/null
+  aws ec2 wait instance-terminated --instance-ids $INST
+fi
+
+echo "Excluindo NAT Gateways..."
+for NAT in $(aws ec2 describe-nat-gateways --filter "Name=vpc-id,Values=$VPC_ID" \
+  "Name=state,Values=available,pending" --query "NatGateways[].NatGatewayId" --output text); do
+  aws ec2 delete-nat-gateway --nat-gateway-id $NAT > /dev/null
+  aws ec2 wait nat-gateway-deleted --nat-gateway-ids $NAT
+done
+
+echo "Excluindo VPC Endpoints..."
+EP=$(aws ec2 describe-vpc-endpoints --filters "Name=vpc-id,Values=$VPC_ID" \
+  --query "VpcEndpoints[].VpcEndpointId" --output text)
+[ -n "$EP" ] && aws ec2 delete-vpc-endpoints --vpc-endpoint-ids $EP > /dev/null
+
+echo "Removendo Internet Gateways..."
+for IGW in $(aws ec2 describe-internet-gateways --filters "Name=attachment.vpc-id,Values=$VPC_ID" \
+  --query "InternetGateways[].InternetGatewayId" --output text); do
+  aws ec2 detach-internet-gateway --internet-gateway-id $IGW --vpc-id $VPC_ID
+  aws ec2 delete-internet-gateway --internet-gateway-id $IGW
+done
+
+echo "Excluindo Subnets..."
+for S in $(aws ec2 describe-subnets --filters "Name=vpc-id,Values=$VPC_ID" \
+  --query "Subnets[].SubnetId" --output text); do
+  aws ec2 delete-subnet --subnet-id $S
+done
+
+echo "Excluindo Route Tables..."
+for RT in $(aws ec2 describe-route-tables --filters "Name=vpc-id,Values=$VPC_ID" \
+  --query "RouteTables[?Associations[0].Main != \`true\`].RouteTableId" --output text); do
+  aws ec2 delete-route-table --route-table-id $RT
+done
+
+echo "Excluindo Network ACLs..."
+for ACL in $(aws ec2 describe-network-acls --filters "Name=vpc-id,Values=$VPC_ID" \
+  --query "NetworkAcls[?IsDefault != \`true\`].NetworkAclId" --output text); do
+  aws ec2 delete-network-acl --network-acl-id $ACL
+done
+
+echo "Excluindo Security Groups..."
+for SG in $(aws ec2 describe-security-groups --filters "Name=vpc-id,Values=$VPC_ID" \
+  --query "SecurityGroups[?GroupName != 'default'].GroupId" --output text); do
+  aws ec2 delete-security-group --group-id $SG
+done
+
+echo "Excluindo a VPC..."
+aws ec2 delete-vpc --vpc-id $VPC_ID
+echo "VPC $VPC_ID excluída com sucesso."

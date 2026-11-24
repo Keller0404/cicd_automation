@@ -1,0 +1,121 @@
+## ============================================================
+## BUCKET.TF
+## Bucket S3 do remote state: namespace regional da conta,
+## versionamento, criptografia, bloqueio público e ciclo de vida.
+## Valores dinâmicos vêm de var.* (variables.tf);
+## nomes e tags vêm de local.* (locals.tf).
+## ============================================================
+
+
+## OBTÉM O ID DA CONTA E A REGIÃO ATUAIS ##
+data "aws_caller_identity" "atual" {}
+data "aws_region" "atual" {}
+
+
+## CRIA O BUCKET NO NAMESPACE REGIONAL DA CONTA ##
+resource "aws_s3_bucket" "state" {
+  bucket           = local.bucket_state
+  bucket_namespace = "account-regional"
+
+  tags = {
+    Name = "${local.prefixo}-tfstate"
+  }
+
+  # Impede que o bucket do state seja destruído por engano
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+
+## ATIVA O VERSIONAMENTO ##
+resource "aws_s3_bucket_versioning" "state" {
+  bucket = aws_s3_bucket.state.id
+
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
+
+
+## BLOQUEIA TODO ACESSO PÚBLICO ##
+resource "aws_s3_bucket_public_access_block" "state" {
+  bucket                  = aws_s3_bucket.state.id
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+
+## DESATIVA ACLs (CONTROLE SÓ POR POLÍTICAS) ##
+resource "aws_s3_bucket_ownership_controls" "state" {
+  bucket = aws_s3_bucket.state.id
+
+  rule {
+    object_ownership = "BucketOwnerEnforced"
+  }
+}
+
+
+## CRIPTOGRAFIA PADRÃO DOS OBJETOS ##
+resource "aws_s3_bucket_server_side_encryption_configuration" "state" {
+  bucket = aws_s3_bucket.state.id
+
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm = "AES256"
+    }
+    bucket_key_enabled = true
+  }
+}
+
+
+## POLÍTICA: SÓ ACEITA ACESSO VIA HTTPS ##
+resource "aws_s3_bucket_policy" "state" {
+  bucket = aws_s3_bucket.state.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid       = "NegarSemTLS"
+        Effect    = "Deny"
+        Principal = "*"
+        Action    = "s3:*"
+        Resource = [
+          aws_s3_bucket.state.arn,
+          "${aws_s3_bucket.state.arn}/*"
+        ]
+        Condition = {
+          Bool = { "aws:SecureTransport" = "false" }
+        }
+      }
+    ]
+  })
+
+  depends_on = [aws_s3_bucket_public_access_block.state]
+}
+
+
+## CICLO DE VIDA: EXPIRA VERSÕES ANTIGAS E UPLOADS INCOMPLETOS ##
+resource "aws_s3_bucket_lifecycle_configuration" "state" {
+  bucket = aws_s3_bucket.state.id
+
+  rule {
+    id     = "expirar-versoes-antigas"
+    status = "Enabled"
+    filter {}
+
+    noncurrent_version_expiration {
+      noncurrent_days           = var.dias_retencao_versoes_state
+      newer_noncurrent_versions = 10
+    }
+
+    abort_incomplete_multipart_upload {
+      days_after_initiation = 7
+    }
+  }
+
+  depends_on = [aws_s3_bucket_versioning.state]
+}

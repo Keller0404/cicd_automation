@@ -1,0 +1,256 @@
+## CRIA VPC ##
+aws ec2 create-vpc --cidr-block 10.0.0.0/16 --tag-specifications "ResourceType=vpc,Tags=[{Key=Name,Value=CLC16-VPC}]"
+
+## CRIA SUBNET PUBLICA 1A ##
+aws ec2 create-subnet --vpc-id vpc-0ce3d8a9ee37c95a2 --cidr-block 10.0.1.0/24 --tag-specifications "ResourceType=subnet,Tags=[{Key=Name,Value=public-subnet-cli-1a}]"
+
+
+## CRIA SUBNET PRIVADA 1A ##
+aws ec2 create-subnet --vpc-id vpc-0ce3d8a9ee37c95a2 --cidr-block 10.0.100.0/24 --tag-specifications "ResourceType=subnet,Tags=[{Key=Name,Value=private-subnet-cli-1a}]"
+
+
+## CRIA UM INTERNET GATEWAY ##
+aws ec2 create-internet-gateway --tag-specifications "ResourceType=internet-gateway,Tags=[{Key=Name,Value=clc16-vpc-igw}]"
+
+
+## ATACHA O INTERNET GATEWAY NA VPC ##
+aws ec2 attach-internet-gateway --internet-gateway-id igw-033eae1c13a82440a --vpc-id vpc-0ce3d8a9ee37c95a2
+
+
+## CRIA UMA TABELA DE ROTA PUBLICA NA CLC16-VPC ##
+aws ec2 create-route-table --vpc-id vpc-0ce3d8a9ee37c95a2 --tag-specifications "ResourceType=route-table,Tags=[{Key=Name,Value=public-rt}]"
+
+
+## ADICIONA ROTA PARA O IGW NA TABELA DE ROTA PUBLICA ##
+aws ec2 create-route --route-table-id rtb-0bc0903a34899baef --destination-cidr-block 0.0.0.0/0 --gateway-id igw-033eae1c13a82440a
+
+
+## ASSOCIA A TABELA DE ROTA COM A SUBNET PUBLICA 1A ##
+aws ec2 associate-route-table --route-table-id rtb-0bc0903a34899baef --subnet-id subnet-0cb91bcaeadcd2022
+
+
+## CRIA UM ELASTIC IP PARA USAR NA NAT GATEWAY 1A ##
+aws ec2 allocate-address
+
+{
+    "AllocationId": "eipalloc-0d5f85c6bdc7ca12c",
+    "PublicIpv4Pool": "amazon",
+    "NetworkBorderGroup": "us-east-1",
+    "Domain": "vpc",
+    "PublicIp": "54.209.132.176"
+}
+
+## CRIA UM NAT GATEWAY NA SUBNET-PUBLICA-1A ##
+aws ec2 create-nat-gateway --subnet-id subnet-0cb91bcaeadcd2022 --allocation-id eipalloc-0d5f85c6bdc7ca12c --tag-specifications "ResourceType=natgateway,Tags=[{Key=Name,Value=nat-gw-1a}]"
+
+
+## CRIA UMA TABELA DE ROTA PRIVADA NA CLC16-VPC ##
+aws ec2 create-route-table --vpc-id vpc-0ce3d8a9ee37c95a2 --tag-specifications "ResourceType=route-table,Tags=[{Key=Name,Value=rt-private-1a}]"
+
+
+## ADICIONA ROTA PARA O NATGW NA TABELA DE ROTA PRIVADA ##
+aws ec2 create-route --route-table-id rtb-010d4fdabb50fcd27 --destination-cidr-block 0.0.0.0/0 --nat-gateway-id nat-068f047ebc1a927f5
+
+
+## ASSOCIA A TABELA DE ROTA PRIVADA COM A SUBNET PRIVADA 1A ##
+aws ec2 associate-route-table --route-table-id rtb-010d4fdabb50fcd27 --subnet-id subnet-0a27d9b99ae7222e4
+
+
+Comandos uteis
+
+
+achar o id da VPC
+#################
+~ $ aws ec2 describe-vpcs \
+>   --filters "Name=tag:Name,Values=CLC16-VPC" \
+>   --query "Vpcs[0].VpcId" \
+>   --output text
+vpc-0ce3d8a9ee37c95a2
+  
+  table
+  ymal
+  
+achando id do internet gateway
+###############################
+
+aws ec2 describe-internet-gateways \
+  --filters "Name=attachment.vpc-id,Values=vpc-0ce3d8a9ee37c95a2" \
+  --query "InternetGateways[0].InternetGatewayId" \
+  --output text  
+  
+
+achar id de subnet
+############################
+aws ec2 describe-subnets \
+  --filters "Name=vpc-id,Values=vpc-0ce3d8a9ee37c95a2" \
+  --query "Subnets[*].{ID:SubnetId,AZ:AvailabilityZone,CIDR:CidrBlock,IPPublico:MapPublicIpOnLaunch,Nome:Tags[?Key=='Name']|[0].Value}" \
+  --output table
+  
+  
+
+Descobrir o AllocationId a partir do IP
+#####################################
+
+aws ec2 describe-addresses \
+  --public-ips 54.209.132.176 \
+  --query "Addresses[0].AllocationId" \
+  --output text
+  
+  
+consulta tabela de rotas
+####################################
+aws ec2 describe-route-tables \
+  --filters "Name=vpc-id,Values=vpc-0ce3d8a9ee37c95a2" \
+  --query "RouteTables[*].{ID:RouteTableId,Nome:Tags[?Key=='Name']|[0].Value,Principal:Associations[?Main==\`true\`]|[0].Main}" \
+  --output table
+  
+  
+
+
+OPCAO 2 - criar recrusos com passagem de parametros
+
+#!/bin/bash
+# ==============================================================
+# Cria a CLC16-VPC completa. Após cada criação, o ID do recurso
+# é COLETADO com um comando "describe", filtrando pela tag Name.
+# ==============================================================
+
+set -euo pipefail
+
+export AWS_DEFAULT_REGION="us-east-1"
+
+# Interrompe o script se a consulta não encontrar o recurso
+verifica() {
+  if [ -z "$2" ] || [ "$2" == "None" ]; then
+    echo "ERRO: $1 não encontrado(a). Abortando."
+    exit 1
+  fi
+  echo "$1 ...... $2"
+}
+
+
+## CRIA VPC ##
+aws ec2 create-vpc --cidr-block 10.0.0.0/16 --tag-specifications "ResourceType=vpc,Tags=[{Key=Name,Value=CLC16-VPC}]" > /dev/null
+
+## COLETA O ID DA VPC ##
+VPC_ID=$(aws ec2 describe-vpcs \
+  --filters "Name=tag:Name,Values=CLC16-VPC" \
+  --query "Vpcs[0].VpcId" \
+  --output text)
+verifica "VPC" "$VPC_ID"
+
+
+## CRIA SUBNET PUBLICA 1A ##
+aws ec2 create-subnet --vpc-id $VPC_ID --cidr-block 10.0.1.0/24 --availability-zone us-east-1a --tag-specifications "ResourceType=subnet,Tags=[{Key=Name,Value=public-subnet-cli-1a}]" > /dev/null
+
+## COLETA O ID DA SUBNET PUBLICA 1A ##
+SUBNET_PUBLICA_ID=$(aws ec2 describe-subnets \
+  --filters "Name=vpc-id,Values=$VPC_ID" "Name=tag:Name,Values=public-subnet-cli-1a" \
+  --query "Subnets[0].SubnetId" \
+  --output text)
+verifica "Subnet pública" "$SUBNET_PUBLICA_ID"
+
+
+## CRIA SUBNET PRIVADA 1A ##
+aws ec2 create-subnet --vpc-id $VPC_ID --cidr-block 10.0.100.0/24 --availability-zone us-east-1a --tag-specifications "ResourceType=subnet,Tags=[{Key=Name,Value=private-subnet-cli-1a}]" > /dev/null
+
+## COLETA O ID DA SUBNET PRIVADA 1A ##
+SUBNET_PRIVADA_ID=$(aws ec2 describe-subnets \
+  --filters "Name=vpc-id,Values=$VPC_ID" "Name=tag:Name,Values=private-subnet-cli-1a" \
+  --query "Subnets[0].SubnetId" \
+  --output text)
+verifica "Subnet privada" "$SUBNET_PRIVADA_ID"
+
+
+## CRIA UM INTERNET GATEWAY ##
+aws ec2 create-internet-gateway --tag-specifications "ResourceType=internet-gateway,Tags=[{Key=Name,Value=clc16-vpc-igw}]" > /dev/null
+
+## COLETA O ID DO INTERNET GATEWAY ##
+# Ainda não está anexado à VPC, por isso a busca é pelo nome
+# e só entre os IGWs sem anexo (evita pegar um antigo com o mesmo nome)
+IGW_ID=$(aws ec2 describe-internet-gateways \
+  --filters "Name=tag:Name,Values=clc16-vpc-igw" \
+  --query "InternetGateways[?length(Attachments)==\`0\`] | [0].InternetGatewayId" \
+  --output text)
+verifica "Internet Gateway" "$IGW_ID"
+
+
+## ATACHA O INTERNET GATEWAY NA VPC ##
+aws ec2 attach-internet-gateway --internet-gateway-id $IGW_ID --vpc-id $VPC_ID
+
+## CONFIRMA O ANEXO CONSULTANDO PELA VPC ##
+IGW_ID=$(aws ec2 describe-internet-gateways \
+  --filters "Name=attachment.vpc-id,Values=$VPC_ID" \
+  --query "InternetGateways[0].InternetGatewayId" \
+  --output text)
+verifica "IGW anexado à VPC" "$IGW_ID"
+
+
+## CRIA UMA TABELA DE ROTA PUBLICA NA CLC16-VPC ##
+aws ec2 create-route-table --vpc-id $VPC_ID --tag-specifications "ResourceType=route-table,Tags=[{Key=Name,Value=public-rt}]" > /dev/null
+
+## COLETA O ID DA TABELA DE ROTA PUBLICA ##
+RT_PUBLICA_ID=$(aws ec2 describe-route-tables \
+  --filters "Name=vpc-id,Values=$VPC_ID" "Name=tag:Name,Values=public-rt" \
+  --query "RouteTables[0].RouteTableId" \
+  --output text)
+verifica "Route table pública" "$RT_PUBLICA_ID"
+
+
+## ADICIONA ROTA PARA O IGW NA TABELA DE ROTA PUBLICA ##
+aws ec2 create-route --route-table-id $RT_PUBLICA_ID --destination-cidr-block 0.0.0.0/0 --gateway-id $IGW_ID > /dev/null
+
+## ASSOCIA A TABELA DE ROTA COM A SUBNET PUBLICA 1A ##
+aws ec2 associate-route-table --route-table-id $RT_PUBLICA_ID --subnet-id $SUBNET_PUBLICA_ID > /dev/null
+echo "Rota 0.0.0.0/0 -> IGW associada à subnet pública"
+
+
+## CRIA UM ELASTIC IP PARA USAR NA NAT GATEWAY 1A ##
+aws ec2 allocate-address --domain vpc --tag-specifications "ResourceType=elastic-ip,Tags=[{Key=Name,Value=eip-nat-gw-1a}]" > /dev/null
+
+## COLETA O ALLOCATION ID DO ELASTIC IP ##
+# Filtra só os EIPs livres (sem associação) com esse nome
+ALLOC_ID=$(aws ec2 describe-addresses \
+  --filters "Name=tag:Name,Values=eip-nat-gw-1a" \
+  --query "Addresses[?AssociationId==null] | [0].AllocationId" \
+  --output text)
+verifica "Elastic IP" "$ALLOC_ID"
+
+
+## CRIA UM NAT GATEWAY NA SUBNET-PUBLICA-1A ##
+aws ec2 create-nat-gateway --subnet-id $SUBNET_PUBLICA_ID --allocation-id $ALLOC_ID --tag-specifications "ResourceType=natgateway,Tags=[{Key=Name,Value=nat-gw-1a}]" > /dev/null
+
+## COLETA O ID DO NAT GATEWAY ##
+# Ignora NATs já excluídos (deleted/deleting), que continuam aparecendo na consulta por um tempo
+NAT_ID=$(aws ec2 describe-nat-gateways \
+  --filter "Name=vpc-id,Values=$VPC_ID" "Name=tag:Name,Values=nat-gw-1a" "Name=state,Values=pending,available" \
+  --query "NatGateways[0].NatGatewayId" \
+  --output text)
+verifica "NAT Gateway" "$NAT_ID"
+
+## AGUARDA O NAT FICAR DISPONIVEL ##
+echo "Aguardando o NAT Gateway ficar disponível..."
+aws ec2 wait nat-gateway-available --nat-gateway-ids $NAT_ID
+echo "NAT Gateway disponível"
+
+
+## CRIA UMA TABELA DE ROTA PRIVADA NA CLC16-VPC ##
+aws ec2 create-route-table --vpc-id $VPC_ID --tag-specifications "ResourceType=route-table,Tags=[{Key=Name,Value=rt-private-1a}]" > /dev/null
+
+## COLETA O ID DA TABELA DE ROTA PRIVADA ##
+RT_PRIVADA_ID=$(aws ec2 describe-route-tables \
+  --filters "Name=vpc-id,Values=$VPC_ID" "Name=tag:Name,Values=rt-private-1a" \
+  --query "RouteTables[0].RouteTableId" \
+  --output text)
+verifica "Route table privada" "$RT_PRIVADA_ID"
+
+
+## ADICIONA ROTA PARA O NATGW NA TABELA DE ROTA PRIVADA ##
+aws ec2 create-route --route-table-id $RT_PRIVADA_ID --destination-cidr-block 0.0.0.0/0 --nat-gateway-id $NAT_ID > /dev/null
+
+## ASSOCIA A TABELA DE ROTA PRIVADA COM A SUBNET PRIVADA 1A ##
+aws ec2 associate-route-table --route-table-id $RT_PRIVADA_ID --subnet-id $SUBNET_PRIVADA_ID > /dev/null
+echo "Rota 0.0.0.0/0 -> NAT associada à subnet privada"
+
+echo "------------------------------------------------------"
+echo "Ambiente CLC16-VPC criado com sucesso."

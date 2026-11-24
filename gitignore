@@ -1,0 +1,5 @@
+# Nunca versionar a chave privada nem o estado (o state também contém a chave)
+*.pem
+*.tfstate
+*.tfstate.*
+.terraform/
