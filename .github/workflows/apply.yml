@@ -1,4 +1,5 @@
 name: Deploy Infrastructure
+
 on:
   push:
     branches:
@@ -11,16 +12,36 @@ env:
   AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
   AWS_SESSION_TOKEN: ${{ secrets.AWS_SESSION_TOKEN }}
   TF_VAR_meu_ip: ${{ secrets.MEU_IP }}
+
+# Mesmo grupo do destroy.yml: impede apply e destroy simultâneos no mesmo state
+concurrency:
+  group: terraform-production
+  cancel-in-progress: false
+
 jobs:
+  Checkov:
+    name: 'Checkov (análise de segurança)'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Rodar Checkov
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: .
+          framework: terraform
+          quiet: true          # mostra só as falhas
+
   Apply:
     name: 'Apply Changes'
     runs-on: ubuntu-latest
     environment: production
-    
+    needs: Checkov             # só roda se o Checkov passar
     defaults:
       run:
         shell: bash
-        
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -32,6 +53,9 @@ jobs:
 
       - name: Terraform Init
         run: terraform init
-        
+
+      - name: Terraform Validate
+        run: terraform validate
+
       - name: Terraform Apply
-        run: terraform apply --auto-approve
+        run: terraform apply -auto-approve

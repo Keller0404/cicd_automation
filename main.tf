@@ -15,9 +15,8 @@ resource "aws_vpc" "vpc" {
 
   tags = {
     Name = "${local.prefixo}-vpc"
-  }
-
-
+  }   # fecha tags
+}     # fecha aws_vpc
 
 ## CRIA A SUBNET PÚBLICA ##
 resource "aws_subnet" "publica" {
@@ -30,7 +29,7 @@ resource "aws_subnet" "publica" {
   tags = {
     Name = "${local.prefixo}-public-subnet-${local.sufixo_az}"
   }
-}
+}# fecha aws_vpc
 
 
 ## CRIA A SUBNET PRIVADA ##
@@ -128,6 +127,7 @@ resource "aws_route_table_association" "privada" {
 
 # CKV2_AWS_12: assume o SG padrão da VPC e remove todas as regras dele.
 # Nada no projeto usa o SG padrão (as instâncias usam aws_security_group.instancias).
+# CKV2_AWS_12: assume o SG padrão da VPC e remove todas as regras dele.
 resource "aws_default_security_group" "padrao" {
   vpc_id = aws_vpc.vpc.id
 
