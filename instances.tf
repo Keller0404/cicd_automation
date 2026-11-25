@@ -77,7 +77,7 @@ resource "aws_vpc_security_group_ingress_rule" "entrada" {
   to_port           = each.value.porta
 
   # SSH só a partir do seu IP; demais regras usam o CIDR definido na variável
-  cidr_ipv4 = each.key == "ssh" ? var.meu_ip : each.value.cidr   # CKV_AWS_24
+  cidr_ipv4 = each.key == "ssh" ? local.meu_ip_cidr : each.value.cidr   # CKV_AWS_24
 
   tags = {
     Name = "${local.prefixo}-${each.key}"

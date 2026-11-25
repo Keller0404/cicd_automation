@@ -201,13 +201,21 @@ variable "turma" {
 }
 
 variable "meu_ip" {
-  description = "IP publico autorizado para SSH, no formato x.x.x.x/32"
+  description = "IP publico autorizado para SSH (aceita 200.100.50.25 ou 200.100.50.25/32)"
   type        = string
 
   validation {
-    condition     = can(cidrhost(var.meu_ip, 0)) && var.meu_ip != "0.0.0.0/0"
-    error_message = "Informe um CIDR valido (ex.: 200.100.50.25/32) e diferente de 0.0.0.0/0."
+    condition = (
+      can(cidrhost(strcontains(trimspace(var.meu_ip), "/") ? trimspace(var.meu_ip) : "${trimspace(var.meu_ip)}/32", 0))
+      && trimspace(var.meu_ip) != "0.0.0.0/0"
+    )
+    error_message = "Informe um IP valido (ex.: 200.100.50.25 ou 200.100.50.25/32), diferente de 0.0.0.0/0."
   }
+}
+
+locals {
+  # Normaliza: remove espaços e acrescenta /32 se vier só o IP
+  meu_ip_cidr = strcontains(trimspace(var.meu_ip), "/") ? trimspace(var.meu_ip) : "${trimspace(var.meu_ip)}/32"
 }
 
 variable "perfil_instancia" {
