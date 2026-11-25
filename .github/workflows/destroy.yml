@@ -1,0 +1,48 @@
+name: Destroy Infrastructure
+
+# Execução somente manual: Actions > Destroy Infrastructure > Run workflow
+on:
+  workflow_dispatch:
+    inputs:
+      confirmacao:
+        description: 'Digite "destroy" para confirmar a remoção de toda a infraestrutura'
+        required: true
+        type: string
+
+env:
+  AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+  AWS_SESSION_TOKEN: ${{ secrets.AWS_SESSION_TOKEN }}
+
+# Impede que um destroy rode ao mesmo tempo que um apply
+concurrency:
+  group: terraform-production
+  cancel-in-progress: false
+
+jobs:
+  Destroy:
+    name: 'Destroy Infrastructure'
+    runs-on: ubuntu-latest
+    environment: production
+    if: ${{ github.event.inputs.confirmacao == 'destroy' }}
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+
+      - name: Terraform Init
+        run: terraform init
+
+      - name: Terraform Plan (destroy)
+        run: terraform plan -destroy -out=destroy.tfplan
+
+      - name: Terraform Destroy
+        run: terraform apply -auto-approve destroy.tfplan
