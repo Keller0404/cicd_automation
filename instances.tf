@@ -67,6 +67,7 @@ resource "aws_security_group" "instancias" {
 
 ## CRIA UMA REGRA DE ENTRADA PARA CADA ITEM DE var.regras_entrada ##
 resource "aws_vpc_security_group_ingress_rule" "entrada" {
+  #checkov:skip=CKV_AWS_260:Porta 80 publica intencional para o servidor web do laboratorio
   for_each = var.regras_entrada
 
   security_group_id = aws_security_group.instancias.id
@@ -74,13 +75,14 @@ resource "aws_vpc_security_group_ingress_rule" "entrada" {
   ip_protocol       = "tcp"
   from_port         = each.value.porta
   to_port           = each.value.porta
-  cidr_ipv4         = each.value.cidr
+
+  # SSH só a partir do seu IP; demais regras usam o CIDR definido na variável
+  cidr_ipv4 = each.key == "ssh" ? var.meu_ip : each.value.cidr   # CKV_AWS_24
 
   tags = {
     Name = "${local.prefixo}-${each.key}"
   }
 }
-
 ## LIBERA TODA A SAÍDA (no Terraform o SG nasce sem regra de saída) ##
 resource "aws_vpc_security_group_egress_rule" "saida" {
   security_group_id = aws_security_group.instancias.id
@@ -103,6 +105,10 @@ resource "aws_instance" "this" {
   subnet_id              = local.subnets[each.value.subnet]
   vpc_security_group_ids = [aws_security_group.instancias.id]
   key_name               = aws_key_pair.chave.key_name
+  iam_instance_profile   = var.perfil_instancia   # CKV2_AWS_41
+
+  monitoring    = true   # CKV_AWS_126
+  ebs_optimized = true   # CKV_AWS_135
 
   # Exige IMDSv2 (boa prática de segurança, valor fixo)
   metadata_options {

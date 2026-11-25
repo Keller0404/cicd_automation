@@ -8,6 +8,7 @@
 
 ## CRIA A VPC ##
 resource "aws_vpc" "vpc" {
+  #checkov:skip=CKV2_AWS_11:Ambiente de laboratorio efemero (criado e destruido via pipeline); flow logs dispensados por custo
   cidr_block           = var.cidr_vpc
   enable_dns_support   = true
   enable_dns_hostnames = true
@@ -15,11 +16,12 @@ resource "aws_vpc" "vpc" {
   tags = {
     Name = "${local.prefixo}-vpc"
   }
-}
+
 
 
 ## CRIA A SUBNET PÚBLICA ##
 resource "aws_subnet" "publica" {
+  #checkov:skip=CKV_AWS_130:Subnet publica do laboratorio, IP publico automatico intencional
   vpc_id                  = aws_vpc.vpc.id
   cidr_block              = var.cidr_subnet_publica
   availability_zone       = var.zona_disponibilidade
@@ -124,6 +126,15 @@ resource "aws_route_table_association" "privada" {
   route_table_id = aws_route_table.privada.id
 }
 
+# CKV2_AWS_12: assume o SG padrão da VPC e remove todas as regras dele.
+# Nada no projeto usa o SG padrão (as instâncias usam aws_security_group.instancias).
+resource "aws_default_security_group" "padrao" {
+  vpc_id = aws_vpc.vpc.id
+
+  tags = {
+    Name = "${local.prefixo}-default-sg-bloqueado"
+  }
+}
 
 # ##CRIA BUCKET
 # resource "aws_s3_bucket" "this" {
@@ -152,6 +163,7 @@ resource "aws_route_table_association" "privada" {
 
 ## CRIA A SUBNET PÚBLICA 1B ##
 resource "aws_subnet" "publica_1b" {
+  #checkov:skip=CKV_AWS_130:Subnet publica do laboratorio, IP publico automatico intencional
   vpc_id                  = aws_vpc.vpc.id
   cidr_block              = var.cidr_subnet_publica_1b
   availability_zone       = var.zona_disponibilidade_1b

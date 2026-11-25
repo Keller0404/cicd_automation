@@ -11,7 +11,7 @@
 ## ------------------------------------------------------------
 
 variable "regiao" {
-  description = "Região da AWS onde os recursos serão criados na AWS"
+  description = "Região da AWS onde os recursos serão criados"
   type        = string
   default     = "us-east-1"
 }
@@ -198,4 +198,20 @@ variable "turma" {
   description = "Turma exibida na página inicial do Apache"
   type        = string
   default     = "CLC 16"
+}
+
+variable "meu_ip" {
+  description = "IP publico autorizado para SSH, no formato x.x.x.x/32"
+  type        = string
+
+  validation {
+    condition     = can(cidrhost(var.meu_ip, 0)) && var.meu_ip != "0.0.0.0/0"
+    error_message = "Informe um CIDR valido (ex.: 200.100.50.25/32) e diferente de 0.0.0.0/0."
+  }
+}
+
+variable "perfil_instancia" {
+  description = "Instance profile IAM associado as instancias EC2"
+  type        = string
+  default     = "LabInstanceProfile"   # perfil pronto do AWS Academy Learner Lab
 }
