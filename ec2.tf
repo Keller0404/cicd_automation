@@ -17,6 +17,14 @@ resource "aws_instance" "web_1b" {
   associate_public_ip_address = true
   key_name                    = aws_key_pair.chave.key_name
 
+  monitoring    = true   # CKV_AWS_126
+  ebs_optimized = true   # CKV_AWS_135
+
+  root_block_device {
+    encrypted = true     # CKV_AWS_8
+  }
+
+
   # Exige IMDSv2 (token) para acessar os metadados da instância
   metadata_options {
     http_endpoint = "enabled"
