@@ -211,7 +211,7 @@ variable "meu_ip" {
 }
 
 variable "perfil_instancia" {
-  description = "Instance profile IAM associado as instancias EC2"
+  description = "Instance profile IAM associado as instancias EC2_B"
   type        = string
   default     = "LabInstanceProfile"   # perfil pronto do AWS Academy Learner Lab
 }
