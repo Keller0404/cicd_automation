@@ -41,7 +41,7 @@ resource "aws_subnet" "privada" {
   tags = {
     Name = "${local.prefixo}-private-subnet-${local.sufixo_az}"
   }
-}
+}# fecha aws_vpc
 
 
 ## CRIA O INTERNET GATEWAY E ANEXA À VPC ##
