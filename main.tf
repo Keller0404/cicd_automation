@@ -29,7 +29,7 @@ resource "aws_subnet" "publica" {
   tags = {
     Name = "${local.prefixo}-public-subnet-${local.sufixo_az}"
   }
-}
+}# fecha aws_vpc
 
 
 ## CRIA A SUBNET PRIVADA ##
