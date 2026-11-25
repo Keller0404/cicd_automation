@@ -195,7 +195,7 @@ variable "nome_aluno" {
 }
 
 variable "turma" {
-  description = "Turma exibida na página inicial do Apache"
+  description = "Turma exibida na página inicial do ApacheV2"
   type        = string
   default     = "CLC 16"
 }
