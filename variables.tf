@@ -11,7 +11,7 @@
 ## ------------------------------------------------------------
 
 variable "regiao" {
-  description = "Região da AWS onde os recursos serão criados"
+  description = "Região da AWS onde os recursos serão criados na AWS"
   type        = string
   default     = "us-east-1"
 }
