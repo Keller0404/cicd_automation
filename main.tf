@@ -20,7 +20,7 @@ resource "aws_vpc" "vpc" {
 
 ## CRIA A SUBNET PÚBLICA ##
 resource "aws_subnet" "publica" {
-  #checkov:skip=CKV_AWS_130:Subnet publica do laboratorio, IP publico automatico intencional
+  #checkov:skip=CKV_AWS_130:Subnet publica do laboratorio, IP publico automatico
   vpc_id                  = aws_vpc.vpc.id
   cidr_block              = var.cidr_subnet_publica
   availability_zone       = var.zona_disponibilidade
